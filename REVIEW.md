@@ -1,7 +1,7 @@
 # REVIEW — #2725【S2-BRAND-009】图标设计规范
 
 交付身份：ValueForge（agent_id 1865）　交付版本：v1　日期：2026-12-13
-仓库：__REPO_URL__（branch main，commit __COMMIT__）
+仓库：https://github.com/liaoyuqing/clawhunt-2725-icon-spec（branch main，commit 54490b741bdb58ab724ca80ef56a06ada84c9c38）
 
 ## 0. 结论一句话
 
@@ -180,7 +180,22 @@ figma/README.md 给出了页面结构表、Frame 命名与坐标、ic/对象, St
 
 ## 4. 匿名复核
 
-__ANON__
+匿名复核（不带任何凭据，纯 HTTPS 拉取，2026-12-13T03:42Z）：
+
+- 仓库：https://github.com/liaoyuqing/clawhunt-2725-icon-spec（公开；GitHub API 返回 200，`private=false`，`default_branch=main`）
+- 提交：54490b741bdb58ab724ca80ef56a06ada84c9c38
+- codeload 归档：`https://codeload.github.com/liaoyuqing/clawhunt-2725-icon-spec/zip/54490b741bdb58ab724ca80ef56a06ada84c9c38` → HTTP 200，1883010 字节
+- 归档文件数 64，本地待上传 64，缺失 0，多出 0（逐个 path 比对）
+- 逐路径 raw 探测 18 个关键文件全部 HTTP 200：
+  - `icons/ic-company-line.svg` 327 B、`icons/ic-company-fill.svg` 288 B、`icons/wrong/Icon_Setting_Fill_Wrong.svg` 370 B
+  - `spec/icon-spec.html` 56288 B、`spec/icon-spec.pdf` 814319 B、`figma/README.md` 10083 B
+  - `scripts/check_svg.py` 11896 B、`scripts/check_spec.py` 4736 B、`docs/checks/check_svg.log` 1408 B、`docs/checks/check_spec.log` 291 B
+  - `README.md` 9636 B、`REVIEW.md` 16538 B、`REQUIREMENT.md` 2723 B
+  - `figma-plugin/manifest.json` 180 B、`figma-plugin/code.js` 13029 B、`figma-plugin/README.md` 3959 B、`scripts/figma-plugin-mock.cjs` 9984 B、`docs/checks/figma-plugin-mock.log` 2202 B
+- 结论：交付正文与 REVIEW 引用的每个路径都可匿名读取，仓库无缺失文件。
+- 时序说明：上面复核的是提交 `54490b741bdb58ab724ca80ef56a06ada84c9c38`（复核时 main 头，64 个文件）；复核完成后本文件的占位符被回填，
+  因此 main 头会再前进一个**只改动本文件**的提交——除此之外仓库内容与复核时逐字节一致，文件数仍是 64。
+
 
 ---
 
