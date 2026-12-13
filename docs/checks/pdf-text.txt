@@ -1,0 +1,522 @@
+图标设计规范 
+S2-BRAND-009
+24×24 线性/面性双态图标体系 · 会员空间平台 · 版本 v1.0
+画板
+24 × 24 px
+有效区
+20 × 20 px（内边距 2
+px）
+基准线宽
+1.5 px
+示范图标
+10 个概念 × 2 态 = 20
+个 SVG
+本规范约束图标从「画布与网格」到「命名与导出」的全链路：网格 4 px、四种关键形状模板、线宽与圆角、线性/面性两
+态转换、正视视角与概念隐喻、命名规则、SVG 导出契约。规范页同时提供 10 组正误对照，每组只演示一个违规点，便于
+评审与自检脚本逐条断言。
+01
+网格系统
+02
+四种关键形状模板
+03
+线宽、端点与圆角
+04
+线性 / 面性两态转换
+05
+视角、隐喻与商标边界
+06
+十个示范图标正误对照
+07
+命名规则
+08
+导出规格与检查清单
+09
+Figma 组件与页面结构
+10
+仓库结构与复现
+验收条款 → 本规范页章节
+验收条款
+本页对应位置
+可验证产物
+AC1 网格模板、4 种关键形状、线宽与
+圆角标注
+第 01 节（网格模板图）、第 02 节（四种关键形
+状 + 面积表）、第 03 节（1.5 px 线宽、round
+端点拐角、r = 2 圆角标注）、第 09 节（Figma
+页面结构）
+spec/icon-spec.html  ·
+spec/icon-spec.pdf
+AC2 10 个示范图标各有正误对照
+第 06 节，10 张对照卡；每张含「正确 line / 正确
+fill / 错误版 + 违规说明」
+icons/*.svg 、
+icons/wrong/*.svg
+AC3 导出检查清单 ≥8 项、命名规则表
+≥5 个示例
+第 08 节清单 15 项（C01–C15）、第 07 节命名
+表 13 例
+scripts/check_spec.py
+断言
+AC4 viewBox 0 0 24 24 /
+currentColor / 无 transform
+第 08 节导出契约与样例源码；第 06 节错误版
+viewBox 、currentColor  两项对照
+scripts/check_svg.py
+文本检索断言
+01
+网格系统
+所有图标在同一张 24×24 画板上绘制；四周各留 2 px 内边距，可绘制区域为 20×20。
+r = 2 px
+20 x 20 有效区
+24 px
+24 px
+2 px 内边距 / 20x20 有效区
+4 px 参考线
+网格模板：24 px 画板 · 2 px 内边距 · 20×20 有效区 · r = 2 px 外轮廓圆角
+画板约定
+画板：24 × 24 px，坐标原点在左上角，X 向右、Y 向下；viewBox 必须为 0 0 24 24 。
+内边距：四边各 2 px，有效区为 x∈[2,22]、y∈[2,22]（20 × 20）。任何图元的包围盒不得越界。
+对齐：几何中心 (12,12)；圆形、方形类元素必须在视觉上居中，光学补偿偏移不超过 0.5 px。
+子网格：1 px 为最小单位，坐标保留 ≤2 位小数；4 px 为对齐参考线（4 / 8 / 12 / 16 / 20）。
+安全边距：指示类图标（如需外挂角标）仍以 20×20 有效区为限，角标不得越出 2 px 边距。
+为什么是 2 px
+24 px 图标在 16 / 20 / 24 px 三档渲染。2 px 边距在 16 px 档收缩为 1.33 px，仍能避免与相邻 UI 元素贴合；
+同时让 20 px 有效区与 1.5 px 线宽形成 ~13:1 的比例，保证圆角（2 px）在小尺寸下不被线宽吃掉。
+02
+四种关键形状模板
+同一套图标里，容器型图形只有一个「视觉重量」。为此固定四种外接形状，面积差控制在 3.2% 以内。
+圆形 ø20
+314.16 px2
+人物 / 状态
+正方形 18
+324.00 px2
+容器 / 图片
+横向矩形 20×16
+320.00 px2
+建筑 / 面板
+纵向矩形 16×20
+320.00 px2
+文档 / 手机
+模板
+尺寸
+面积（px²）
+适用对象
+不得用于
+圆形
+ø 20（r = 10）
+314.16
+人物头像、状态点、圆形徽章
+方形容器、文档
+正方形
+18 × 18（r = 2）
+324.00
+方形容器、图片卡、二维码占位
+按钮、标签（用矩形）
+横向矩形
+20 × 16（r = 2）
+320.00
+建筑、面板、横幅、输入框
+头像、纵向文档
+纵向矩形
+16 × 20（r = 2）
+320.00
+文档、手机、纵向卡片
+建筑、横向容器
+面积基准 314–324 px²，极差 9.84 px²（3.1%）。方形取 18 而非 20，是因为等面积下正方形的视觉重量大于圆形；圆形
+取满 20 以补偿圆弧内收。换形状不换重量是本规范的第一条硬规则。
+03
+线宽、端点与圆角
+24 px 画板基准线宽 1.5 px；端点与拐角一律圆头圆角；矩形外轮廓圆角半径 2 px。
+cap / join = round
+1.5 px
+6 px = 4 x stroke
+r = 2 px outer / 1.25 px inner
+r = 2 (16 px @ x8)
+stroke centered on path
+线宽 1.5 px · 圆头圆角 · 外圆角 r = 2 px
+线宽规则
+渲染尺寸
+线宽
+说明
+24 px（基准）
+1.5 px
+所有源文件按此绘制
+20 px
+1.5 px
+不缩放线宽；按比例缩放会得到 1.25 px，1x 屏出现灰边
+16 px
+1.5 px
+图元 ≤8 个时保持 1.5；超过 8 个降为 1.25 px 防止糊连
+32 / 48 px
+1.5 × 尺寸 / 24
+放大档等比放大线宽，维持比例（32 → 2.0，48 → 3.0）
+为什么小尺寸不缩线宽：1.5 px 在 16 px 档占宽 9.4%，与 24 px 档的 6.25% 相比略重，但避免了 1.25 px 落在
+非整像素上产生的灰边。视觉上「略重」比「发灰」可接受。
+端点与拐角
+端点：stroke-linecap="round" ；线段长度 ≥ 线宽，避免圆头被吃成点。
+拐角：stroke-linejoin="round" ；交叉线不打断、不留缺口。
+外轮廓圆角：矩形类外形 r = 2 px；内圆角按 r内 = r外 − 线宽/2 = 1.25 px 自动形成（描边居中于路径）。
+非矩形外轮廓（盾牌下尖、箭头尖端）不强制 2 px，用 round join 收口；但直线段之间的转角仍按 r ≤ 2 处
+理。
+直角外框（r = 0）属于违规，见第 06 节 corner-radius  对照。
+04
+线性 / 面性两态与转换规则
+线性（line）是默认态，面性（fill）是选中态。两态共享同一套锚点与包围盒，只改变「着色方式」。
+ic-doc-line（默认态）
+ic-doc-fill（选中态）
+ic-chat-line（默认态）
+ic-chat-fill（选中态）
+转换规则
+1. 同框：两态包围盒必须完全一致（差异 ≤ 0.5 px），同一图标在两态之间切换时不得发生位移。
+2. 描边转为留白：线性态的内部细节（窗、字行、圆点、穿孔）在面性态改为镂空留白，使用 fill-
+rule="evenodd"  的同一路径实现，不新增元素。
+3. 面性不描边：面性态删除全部 stroke  属性，只保留 fill="currentColor" 。
+4. 不新增语义：面性态不得出现线性态没有的图形元素；允许删去宽度 < 1 px 的装饰细节。
+5. 着色面积上限：面性态着色面积不超过有效区的 60%，否则选中时压过文字层级。
+6. 不改色：两态都只使用 currentColor ；选中态由父级颜色表达，图标本身不写死颜色。
+两态不是两个图标文件的两套画法，而是同一几何的一次着色切换：stroke  ↔ fill 。任何需要「重新画一遍」的图标
+说明隐喻选错了，回到第 05 节重选隐喻。
+05
+视角、隐喻与商标边界
+一律正视（正交投影），不用透视、不用厚度、不用 3D；同一概念全局只用一个隐喻；不得使用或模仿任何第三方商标图
+形。
+视角规则
+所有立体语义（建筑、文档、盾牌）压平成正视投影，只保留正面轮廓；不画顶面、侧面与阴影。
+不使用渐变、投影、内发光；只用单色（currentColor）与实心/镂空两种关系表达层级。
+不使用等轴测（isometric）、不做「伪 3D」立方体柱，见第 06 节 no-perspective  对照。
+透视或厚度带来的第二组轮廓线会让 16 px 档糊成灰块，这是视角规则在技术上的原因。
+概念 → 图形隐喻对照表
+概念
+唯一隐喻
+几何构成
+不再使用（同概念禁区）
+企业 company
+建筑立面
+圆角矩形 (20×16) + 两扇窗 + 门洞留白
+地球、办公楼群、含字母的楼体
+个人 user
+人像胸像
+头部圆 ø7 + 肩部半圆弧，胸像不露全躯
+干
+西装半身像、真实头像照片
+匹配 match
+双环相交
+两个 ø11 圆相交，重叠区即「匹配」
+拼图块、靶心、心形
+商机/成交 deal
+双向交换箭
+头
+两条反向箭头，上下各一条，长度 14 px
+握手、钞票、¥ 符号、礼盒
+洽谈 chat
+对话气泡
+圆角气泡 + 三角尾巴 + 3 个输入点
+两个气泡、电话听筒、@ 符号
+保密 shield
+盾牌
+盾形正视轮廓，无厚度、无内部锁孔
+盾 + 锁组合、钥匙、指纹
+标签/分类 tag
+吊牌
+圆角方 + 穿孔，45° 斜置但不加
+transform
+价格牌、丝带奖章、书签
+文档/SOP doc
+折角文稿
+纵向矩形 16×20 + 右上折角 + 两行正文
+书本、文件夹堆叠、多页叠放
+数据/驾驶舱 stat
+柱状图
+水平基线 + 三根不等高竖柱
+饼图、仪表盘指针、3D 柱、折线
+设置 setting
+推子
+三条轨道 + 三个旋钮，位置错开表示可调
+齿轮（与系统「设置」混淆）、扳
+手
+商标边界
+全部图形按本规范的几何参数自绘，不描摹、不临摹任何现有图标库或品牌标识。
+不使用含商标含义的字母（如品牌首字母）、吉祥物、独特配色作为识别要素。
+盾牌、齿轮、对话气泡等多品牌共用的通用几何可安全使用；但不得复制某品牌的特定缺口、比例或组合方
+式。
+交付前做一次商标检索与近似度目视比对，结论记录在评审清单（见第 08 节 C12）。
+06
+十个示范图标与正误对照
+每个概念给出「线性正确版 / 面性正确版 / 错误版」三张图。错误版只违反一条规则，用于评审与自检脚本断言。
+01 企业
+ic-company
+隐喻：建筑立面（门 + 两层窗）
+正确 ic-company-line.svg
+正确 ic-company-fill.svg
+错误 ic-company-line-wrong-corner.s
+vg
+corner-radius — 外轮廓直角，圆角半径 0（规范要求 2 px）
+icons/wrong/ic-company-line-wrong-corner.svg
+02 个人
+ic-user
+隐喻：人像胸像（头 + 肩弧）
+正确 ic-user-line.svg
+正确 ic-user-fill.svg
+错误 ic-user-line-wrong-stroke.svg
+stroke-width — 24 px 尺寸下用 1 px 线宽（规范要求 1.5 px）
+icons/wrong/ic-user-line-wrong-stroke.svg
+03 匹配
+ic-match
+隐喻：双环相交（相交区即匹配）
+正确 ic-match-line.svg
+正确 ic-match-fill.svg
+错误 ic-match-line-wrong-viewbox.sv
+g
+viewBox — viewBox 用了 0 0 20 20，图标被裁切（规范要求 0 0 24 24）
+icons/wrong/ic-match-line-wrong-viewbox.svg
+04 商机/成交
+ic-deal
+隐喻：双向交换箭头（需求与供给对齐）
+正确 ic-deal-line.svg
+正确 ic-deal-fill.svg
+错误 ic-deal-line-wrong-transform.sv
+g
+no-transform — 路径带 transform 位移，导出后无法被 Figma 变量正确缩放
+icons/wrong/ic-deal-line-wrong-transform.svg
+05 洽谈
+ic-chat
+隐喻：对话气泡（含输入点）
+正确 ic-chat-line.svg
+正确 ic-chat-fill.svg
+错误 ic-chat-line-wrong-group.svg
+no-group — 用一个多余 包裹路径，路径未合并为单层
+icons/wrong/ic-chat-line-wrong-group.svg
+06 保密
+ic-shield
+隐喻：盾牌（正立面，无厚度）
+正确 ic-shield-line.svg
+正确 ic-shield-fill.svg
+错误 ic-shield-fill-wrong-color.svg
+currentColor — 写死十六进制颜色 #1F6FEB，未使用 currentColor，无法随主题变色
+icons/wrong/ic-shield-fill-wrong-color.svg
+07 标签/分类
+ic-tag
+隐喻：吊牌（圆角方 + 穿孔）
+正确 ic-tag-line.svg
+正确 ic-tag-fill.svg
+错误 ic-tag-line-wrong-padding.svg
+padding — 图形铺满 0–24 画板，未留 2 px 内边距（有效区应为 20×20）
+icons/wrong/ic-tag-line-wrong-padding.svg
+08 文档/SOP
+ic-doc
+隐喻：折角文稿（两行正文）
+正确 ic-doc-line.svg
+正确 ic-doc-fill.svg
+错误 ic-doc-line-wrong-ghost.svg
+style-separation — 线性态叠了 12% 面性底（fill+stroke 混用），破坏「线性默认 / 面性选中」的两态规则
+icons/wrong/ic-doc-line-wrong-ghost.svg
+09 数据/驾驶舱
+ic-stat
+隐喻：柱状图（基线与三根柱）
+正确 ic-stat-line.svg
+正确 ic-stat-fill.svg
+错误 ic-stat-line-wrong-perspective.s
+vg
+no-perspective — 柱子画成等轴测立方体（顶面 + 侧面），违反「一律正视、不用透视与 3D」
+icons/wrong/ic-stat-line-wrong-perspective.svg
+10 设置
+ic-setting
+隐喻：推子（三条轨道 + 三个旋钮）
+正确 ic-setting-line.svg
+正确 ic-setting-fill.svg
+错误 Icon_Setting_Fill_Wrong.svg
+naming — 文件名用了大写与下划线且顺序错乱（规范要求全小写短横线 ic-对象-风格.svg）
+icons/wrong/Icon_Setting_Fill_Wrong.svg
+07
+命名规则
+全小写 + 短横线，格式 ic-对象-风格，风格只有 line  与 fill  两个值。
+规则
+前缀固定 ic- （icon），分隔符只用短横线 - ，全小写，不含空格、下划线、点号。
+对象 用英文名词，多词时用短横线连接，全库同一概念只用同一个词。
+风格 只能是 line （默认态）或 fill （选中态）。
+文件名不带尺寸、版本、序号、状态词；尺寸走导出预设，版本走 Git / Figma 版本历史。
+正则：^ic-[a-z0-9]+(-[a-z0-9]+)*-(line|fill)\.svg$
+文件名
+判定
+说明
+ic-company-line.svg
+合规
+标准两段式：对象 + 风格
+ic-company-fill.svg
+合规
+同一对象的面性态，对象词保持一致
+ic-user-line.svg
+合规
+单音节对象，最短合法名
+ic-doc-line.svg
+合规
+缩写对象全库统一，不再出现 document
+ic-stat-fill.svg
+合规
+面性态可单独交付
+ic-setting-line.svg
+合规
+长词不拆、不加序号
+ic-company-light.svg
+不合规
+风格枚举只有 line / fill，light 不是合法值
+ic-Company-Line.svg
+不合规
+出现大写，违反全小写
+company_line.svg
+不合规
+缺 ic- 前缀，且用了下划线
+ic-company-line-v2.svg
+不合规
+版本号不进入文件名，版本走 Git / Figma 历史
+ic-company-line@24.svg
+不合规
+尺寸不进入文件名，尺寸走导出预设
+ic-match-selected.svg
+不合规
+状态词不属于风格枚举，选中态用 fill
+icon-company-line.svg
+不合规
+前缀必须是 ic-，不是 icon-
+08
+SVG 导出规格与检查清单
+viewBox 0 0 24 24 、颜色 currentColor 、单路径、无分组、无 transform。以下为交付文件的实际源码。
+线性态导出样例（ic-company-line.svg）
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" 
+stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-
+label="ic-company-line"><path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2ZM8.5 8h2v2h-2ZM13.5 8h2v2h-2ZM10 
+21v-5h4v5"/></svg>
+面性态导出样例（ic-company-fill.svg）
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" 
+role="img" aria-label="ic-company-fill"><path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2ZM8.5 8h2v2h-2ZM13.5 
+8h2v2h-2ZM10 16h4v5h-4Z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+使用方式
+<!-- 1) 直接内联：颜色由父级 color 决定，默认 line，选中换 fill -->
+<button class="nav-item" style="color:#3b4350">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2ZM8.5 8h2v2h-2ZM13.5 8h2v2h-2ZM10 21v-5h4v5"
+          fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  企业空间
+</button>
+/* 2) 选中态：只换文件（line -> fill），不换颜色变量 */
+.nav-item.is-active .ico-line { display:none }
+.nav-item.is-active .ico-fill { display:block }
+.nav-item.is-active { color:#1f6feb }
+导出检查清单
+每条都能用文本检索或脚本断言；本仓库 scripts/check_svg.py  自动校验 C01–C06、C08–C11、C13、C15；C07 目视、
+C12 人工商标比对。
+C01
+viewBox 必须为 0 0 24 24  · 文本检索 viewBox="0 0 24 24"
+C02
+颜色只用 currentColor ；不得出现 #rrggbb、rgb()、命名色 · 文本检索 + 正则
+C03
+不得出现 transform  属性（translate/scale/rotate/matrix/skew） · 文本检索
+C04
+不得出现 <g>  分组；路径合并为单个 <path>  · 计数 path 元素 = 1
+C05
+线性态 fill="none" ；面性态 fill="currentColor" ；两态不得混用 · 文本检索
+C06
+stroke-width="1.5" ，stroke-linecap  与 stroke-linejoin  均为 round  · 文本检索
+C07
+矩形外轮廓圆角 r = 2 px，不得直角外框（r = 0） · 目视 + 路径弧命令检查
+C08
+图元包围盒落在 2..22 内，四周留白 ≥ 2 px · 脚本解析坐标求 bbox
+C09
+坐标保留 ≤ 2 位小数，不使用科学计数法 · 正则
+C10
+不带 style="" 、不带内联 <style>  或 class · 文本检索
+C11
+不含 <image>  / <text>  / <filter>  / <mask>  / <use>  · 文本检索
+C12
+无第三方商标近似（全部自绘，附商标检索与目视比对记录） · 人工
+C13
+文件名匹配 ^ic-[a-z0-9]+(-[a-z0-9]+)*-(line|fill).svg$  · 正则
+C14
+单文件 ≤ 2 KB，可直接粘贴进 Figma 成为矢量层 · 文件大小 + 目视
+C15
+根节点含 xmlns ，并带 role="img"  与 aria-label  · 文本检索
+09
+Figma 组件模板与页面结构
+规范页在 Figma 中对应一个页面「09 图标规范」与一个组件集 ic / base 。以下结构可直接照建，逐步导入步骤见仓库
+figma/README.md 。
+Frame / 组件
+类型
+尺寸
+内容
+09 图标规范
+Page
+—
+本规范全部区块
+grid/template-24
+Frame
+240 × 240
+网格模板：画板、2 px 边距、中心十字、4 px
+参考线
+grid/key-shapes
+Frame
+240 × 80
+四种关键形状（ø20 / 18 / 20×16 / 16×20）
+grid/stroke-corner
+Frame
+240 × 80
+1.5 px 线宽、round 端点/拐角、r = 2 圆角标
+注
+ic / base
+Component
+Set
+24 × 24
+20 个变体：10 个概念 × {Style: line / fill}
+compare/01-company … 10-
+setting
+Frame ×10
+360 × 140
+每个概念一张正误对照卡（正确 line、正确
+fill、错误版 + 违规说明）
+doc/metaphor · doc/naming ·
+doc/checklist
+Frame ×3
+A4 宽
+概念→隐喻表、命名规则表、导出检查清单
+组件变体属性
+组件名：ic/{对象} ，变体属性 Style ，值 line  / fill （默认 line ）。
+命名即交付名：组件「Company」+ Style=line → ic-company-line ，与 SVG 文件名一一对应。
+导出预设：SVG ，勾选 Include “id” attribute 关闭、Outline stroke 关闭、颜色走 currentColor
+（Figma 导出时把填充改为 currentColor  或用本仓库脚本后处理）。
+尺寸预设：16 / 20 / 24 / 32 px 四档，均从同一 24 px 源缩放。
+本仓库的 SVG 可直接拖入 Figma：File → Place image  或直接粘贴 SVG 源码。成组后 Create component set  即
+得 ic / base ，再用第 04 节的转换规则核对两态 bbox 一致性。
+10
+仓库结构与复现
+2725/
+├─ icons/                10 × line + 10 × fill（正确版，共 20 个 SVG）
+│  ├─ manifest.json      概念 → 文件 → 隐喻清单
+│  └─ wrong/             10 个错误版 + manifest.json（逐条违规说明）
+├─ spec/
+│  ├─ icon-spec.html     本规范页（自包含，双击即看）
+│  ├─ icon-spec.pdf      同样的 A4 版
+│  └─ _template.html     生成用模板
+├─ figma/README.md       Figma 页面结构 + 10 分钟导入步骤
+├─ scripts/
+│  ├─ build_icons.cjs    几何参数 → 30 个 SVG（本规范的「可执行版」）
+│  ├─ build_spec.cjs     模板 + 图标 → spec/icon-spec.html
+│  ├─ build_preview.cjs  大图预览（视觉 QA）
+│  ├─ check_svg.py       AC4 与结构断言（20 正确 + 10 错误）
+│  └─ check_spec.py      规范页完整性断言
+├─ docs/checks/          自检日志与截图（真实运行输出）
+├─ README.md             安装、运行、逐条测试与预期输出
+└─ REVIEW.md             验收条款逐条对照与实测值
+复现命令
+# 1. 重新生成 30 个 SVG（无依赖）
+node scripts/build_icons.cjs
+# 2. 重新生成规范页
+node scripts/build_spec.cjs
+# 3. AC4 与结构自检（Python 仅用标准库）
+python scripts/check_svg.py
+# 4. 规范页完整性自检
+python scripts/check_spec.py
+# 预期：两条 OK 末行 + exit 0
+构建与自检均无第三方依赖（Python 仅用标准库）。scripts/build_icons.cjs  的几何参数即本规范的可执行版本：
+改规范先改脚本，再重生成 SVG。
+图标设计规范 v1.0 · S2-BRAND-009 · 全部图形自绘，示例企业与人物均为虚构 · 生成时间 2026-12-13 02:25 UTC

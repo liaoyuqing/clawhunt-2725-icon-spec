@@ -1,0 +1,36 @@
+$ node --check figma-plugin/code.js
+(no output)
+exit=0
+
+$ node scripts/figma-plugin-mock.cjs
+mock: pages=1 frames=5 gridRects=6 guides=4 shapes=4 sets=10 variants=20 svgs=21 checklist=15
+mock: fonts tried=Inter/Regular; notification=　Icon Spec 已生成：网格模板 + 4 形状 + 线宽圆角标注 + 10 个图标组件集 + 15 项清单
+PLUGIN MOCK OK (pages=1 frames=5 grid=24x24+20x20 guides=4 shapes=4 icons=20 checklist=15)
+exit=0
+
+$ python scripts/check_svg.py
+wrong ok  corner-radius    ic-company-line-wrong-corner.svg       outer corners are square (no arc command)
+wrong ok  stroke-width     ic-user-line-wrong-stroke.svg          stroke-width is 1, not 1.5
+wrong ok  viewBox          ic-match-line-wrong-viewbox.svg        viewBox is not 0 0 24 24
+wrong ok  no-transform     ic-deal-line-wrong-transform.svg       path carries a transform
+wrong ok  no-group         ic-chat-line-wrong-group.svg           path is wrapped in a <g>
+wrong ok  currentColor     ic-shield-fill-wrong-color.svg         hard-coded hex colour instead of currentColor
+wrong ok  padding          ic-tag-line-wrong-padding.svg          artwork runs 0..24 and eats the 2 px padding
+wrong ok  style-separation ic-doc-line-wrong-ghost.svg            one shape mixes fill + stroke (ghost fill)
+wrong ok  no-perspective   ic-stat-line-wrong-perspective.svg     isometric 3D bars instead of a flat front view
+wrong ok  naming           Icon_Setting_Fill_Wrong.svg            PascalCase + underscore name, style before object
+icons: 20 correct SVG files (10 concepts x line/fill), 10 wrong samples
+geometry: every correct icon keeps its path inside the 20x20 safe area (x/y in 2..22); with the 1.5 px stroke the ink stays inside 24x24
+per concept (line + fill both clean): viewBox=10 currentColor=10 no_transform=10
+SVG OK (icons=10 viewBox=10 currentColor=10 no_transform=10 wrong_pairs=10)
+exit=0
+
+$ python scripts/check_spec.py
+checklist items : 15  (C01 .. C15)
+naming examples : 13
+metaphor rows   : 10
+comparison cards: 10  (company, user, match, deal, chat, shield, tag, doc, stat, setting)
+spec html       : 56288 bytes
+spec pdf        : 814319 bytes, 14 pages
+SPEC OK (checklist=15 naming=13 metaphors=10)
+exit=0

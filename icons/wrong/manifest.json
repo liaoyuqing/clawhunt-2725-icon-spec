@@ -1,0 +1,65 @@
+{
+  "spec": "S2-BRAND-009",
+  "pairs": [
+    {
+      "file": "icons/wrong/ic-company-line-wrong-corner.svg",
+      "concept": "company",
+      "rule": "corner-radius",
+      "violation": "外轮廓直角，圆角半径 0（规范要求 2 px）"
+    },
+    {
+      "file": "icons/wrong/ic-user-line-wrong-stroke.svg",
+      "concept": "user",
+      "rule": "stroke-width",
+      "violation": "24 px 尺寸下用 1 px 线宽（规范要求 1.5 px）"
+    },
+    {
+      "file": "icons/wrong/ic-match-line-wrong-viewbox.svg",
+      "concept": "match",
+      "rule": "viewBox",
+      "violation": "viewBox 用了 0 0 20 20，图标被裁切（规范要求 0 0 24 24）"
+    },
+    {
+      "file": "icons/wrong/ic-deal-line-wrong-transform.svg",
+      "concept": "deal",
+      "rule": "no-transform",
+      "violation": "路径带 transform 位移，导出后无法被 Figma 变量正确缩放"
+    },
+    {
+      "file": "icons/wrong/ic-chat-line-wrong-group.svg",
+      "concept": "chat",
+      "rule": "no-group",
+      "violation": "用一个多余 <g> 包裹路径，路径未合并为单层"
+    },
+    {
+      "file": "icons/wrong/ic-shield-fill-wrong-color.svg",
+      "concept": "shield",
+      "rule": "currentColor",
+      "violation": "写死十六进制颜色 #1F6FEB，未使用 currentColor，无法随主题变色"
+    },
+    {
+      "file": "icons/wrong/ic-tag-line-wrong-padding.svg",
+      "concept": "tag",
+      "rule": "padding",
+      "violation": "图形铺满 0–24 画板，未留 2 px 内边距（有效区应为 20×20）"
+    },
+    {
+      "file": "icons/wrong/ic-doc-line-wrong-ghost.svg",
+      "concept": "doc",
+      "rule": "style-separation",
+      "violation": "线性态叠了 12% 面性底（fill+stroke 混用），破坏「线性默认 / 面性选中」的两态规则"
+    },
+    {
+      "file": "icons/wrong/ic-stat-line-wrong-perspective.svg",
+      "concept": "stat",
+      "rule": "no-perspective",
+      "violation": "柱子画成等轴测立方体（顶面 + 侧面），违反「一律正视、不用透视与 3D」"
+    },
+    {
+      "file": "icons/wrong/Icon_Setting_Fill_Wrong.svg",
+      "concept": "setting",
+      "rule": "naming",
+      "violation": "文件名用了大写与下划线且顺序错乱（规范要求全小写短横线 ic-对象-风格.svg）"
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图标设计规范 · S2-BRAND-009</title>
+<style>
+  :root { --ink:#111318; --muted:#5b6472; --line:#e3e7ee; --bg:#f6f7f9; --accent:#1f6feb; --warn:#c0392b; --ok:#1a7f45; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.7 "Microsoft YaHei","PingFang SC",system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.doc { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+  header.doc h1 { margin:0 0 6px; font-size:26px; letter-spacing:-.2px; }
+  header.doc .sub { color:var(--muted); font-size:13px; }
+  .meta { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px; }
+  .meta div { background:var(--bg); border-radius:9px; padding:9px 11px; font-size:12px; color:var(--muted); }
+  .meta b { display:block; color:var(--ink); font-size:13px; font-weight:600; }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px 28px; margin-bottom:20px; }
+  section > h2 { font-size:18px; margin:0 0 4px; display:flex; align-items:center; gap:9px; }
+  section > h2 .no { font-size:12px; color:#fff; background:var(--ink); border-radius:6px; padding:2px 7px; letter-spacing:.5px; }
+  section > .lead { color:var(--muted); margin:0 0 16px; font-size:13px; }
+  h3 { font-size:14px; margin:22px 0 8px; }
+  h3:first-of-type { margin-top:8px; }
+  p { margin:8px 0; }
+  ul, ol { margin:8px 0; padding-left:22px; }
+  li { margin:4px 0; }
+  code, .mono { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-size:12.5px; background:#f2f4f8; border:1px solid #e6e9f0; border-radius:4px; padding:1px 5px; }
+  table { width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:#f7f8fa; font-weight:600; font-size:12.5px; color:#333a45; }
+  td.n { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .ok { color:var(--ok); font-weight:600; }
+  .bad { color:var(--warn); font-weight:600; }
+  .figrow { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-start; }
+  figure { margin:0; background:#fbfcfd; border:1px solid var(--line); border-radius:11px; padding:12px; text-align:center; }
+  figure figcaption { font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .icon-card { border:1px solid var(--line); border-radius:12px; padding:14px; margin:14px 0; background:#fcfcfd; }
+  .icon-card .hd { display:flex; align-items:baseline; gap:10px; margin-bottom:10px; }
+  .icon-card .hd b { font-size:14px; }
+  .icon-card .hd span { font-size:12px; color:var(--muted); }
+  .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .shot { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; text-align:center; }
+  .shot svg { width:96px; height:96px; color:#111318; display:block; margin:0 auto 6px; }
+  .shot .cap { font-size:11px; color:var(--muted); line-height:1.5; word-break:break-all; }
+  .violation { margin-top:10px; font-size:12.5px; color:#8a2b22; background:#fdf3f2; border:1px solid #f5d8d4; border-radius:8px; padding:8px 11px; }
+  .violation b { color:var(--warn); }
+  pre { background:#111318; color:#e6e9f0; border-radius:10px; padding:14px 16px; overflow:auto; font-size:12px; line-height:1.6; }
+  pre code { background:none; border:0; color:inherit; padding:0; font-size:12px; }
+  .checklist li { padding:5px 0; border-bottom:1px dashed #eef0f4; }
+  .checklist li:last-child { border-bottom:0; }
+  .checklist .id { display:inline-block; min-width:42px; font-weight:700; color:var(--accent); font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+  .checklist .how { color:var(--muted); font-size:12px; }
+  .swatches { display:flex; gap:10px; flex-wrap:wrap; }
+  .sw { border:1px solid var(--line); border-radius:9px; padding:10px 12px; font-size:12px; background:#fbfcfd; }
+  .sw i { display:block; width:100%; height:26px; border-radius:6px; margin-bottom:6px; }
+  .note { background:#f3f8ff; border:1px solid #d7e6ff; border-radius:9px; padding:10px 13px; font-size:12.5px; color:#1b3f6b; }
+  .filetree { font-size:12.5px; }
+  footer { color:var(--muted); font-size:12px; text-align:center; margin-top:26px; }
+  .pill { display:inline-block; font-size:11px; border:1px solid var(--line); border-radius:999px; padding:1px 9px; color:var(--muted); background:#fbfcfd; }
+  .toc { display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+  .toc a { display:flex; gap:10px; align-items:baseline; color:var(--ink); text-decoration:none; font-size:13px; padding:4px 0; }
+  .toc a span { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:#fff; background:#c3c9d4; border-radius:4px; padding:1px 5px; }
+  .toc a:hover span { background:var(--accent); }
+  @media print {
+    body { background:#fff; font-size:10.5pt; }
+    .wrap { max-width:none; padding:0; }
+    section, header.doc { border:0; border-radius:0; padding:0 0 8mm; margin:0; break-inside:auto; }
+    section { break-before:page; }
+    header.doc { break-after:page; }
+    .icon-card, figure, .trio, table { break-inside:avoid; }
+    pre { break-inside:avoid; white-space:pre-wrap; overflow-wrap:anywhere; }
+    pre code { font-size:8.2pt; }
+    .shot svg { width:64px; height:64px; }
+    .acmap { font-size:9pt; }
+    .icon-card { padding:10px; margin:10px 0; }
+    .icon-card .hd { margin-bottom:7px; }
+    .toc { break-inside:avoid; }
+    @page { size:A4; margin:14mm 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <h1>图标设计规范 <span class="pill">S2-BRAND-009</span></h1>
+  <p class="sub">24×24 线性/面性双态图标体系 · 会员空间平台 · 版本 v1.0</p>
+  <div class="meta">
+    <div>画板<b>24 × 24 px</b></div>
+    <div>有效区<b>20 × 20 px（内边距 2 px）</b></div>
+    <div>基准线宽<b>1.5 px</b></div>
+    <div>示范图标<b>10 个概念 × 2 态 = 20 个 SVG</b></div>
+  </div>
+  <p class="sub" style="margin-top:16px">本规范约束图标从「画布与网格」到「命名与导出」的全链路：网格 4 px、四种关键形状模板、线宽与圆角、线性/面性两态转换、正视视角与概念隐喻、命名规则、SVG 导出契约。规范页同时提供 10 组正误对照，每组只演示一个违规点，便于评审与自检脚本逐条断言。</p>
+  <nav class="toc">
+    <a href="#s01"><span>01</span>网格系统</a>
+    <a href="#s02"><span>02</span>四种关键形状模板</a>
+    <a href="#s03"><span>03</span>线宽、端点与圆角</a>
+    <a href="#s04"><span>04</span>线性 / 面性两态转换</a>
+    <a href="#s05"><span>05</span>视角、隐喻与商标边界</a>
+    <a href="#s06"><span>06</span>十个示范图标正误对照</a>
+    <a href="#s07"><span>07</span>命名规则</a>
+    <a href="#s08"><span>08</span>导出规格与检查清单</a>
+    <a href="#s09"><span>09</span>Figma 组件与页面结构</a>
+    <a href="#s10"><span>10</span>仓库结构与复现</a>
+  </nav>
+  <h3>验收条款 → 本规范页章节</h3>
+  <table class="acmap">
+    <thead><tr><th style="width:33%">验收条款</th><th>本页对应位置</th><th style="width:26%">可验证产物</th></tr></thead>
+    <tbody>
+      <tr><td>AC1 网格模板、4 种关键形状、线宽与圆角标注</td><td>第 01 节（网格模板图）、第 02 节（四种关键形状 + 面积表）、第 03 节（1.5 px 线宽、round 端点拐角、r = 2 圆角标注）、第 09 节（Figma 页面结构）</td><td><code>spec/icon-spec.html</code> · <code>spec/icon-spec.pdf</code></td></tr>
+      <tr><td>AC2 10 个示范图标各有正误对照</td><td>第 06 节，10 张对照卡；每张含「正确 line / 正确 fill / 错误版 + 违规说明」</td><td><code>icons/*.svg</code>、<code>icons/wrong/*.svg</code></td></tr>
+      <tr><td>AC3 导出检查清单 ≥8 项、命名规则表 ≥5 个示例</td><td>第 08 节清单 <b>15 项</b>（C01–C15）、第 07 节命名表 <b>13 例</b></td><td><code>scripts/check_spec.py</code> 断言</td></tr>
+      <tr><td>AC4 viewBox 0 0 24 24 / currentColor / 无 transform</td><td>第 08 节导出契约与样例源码；第 06 节错误版 <code>viewBox</code>、<code>currentColor</code> 两项对照</td><td><code>scripts/check_svg.py</code> 文本检索断言</td></tr>
+    </tbody>
+  </table>
+</header>
+
+<section id="s01">
+  <h2><span class="no">01</span>网格系统</h2>
+  <p class="lead">所有图标在同一张 24×24 画板上绘制；四周各留 2 px 内边距，可绘制区域为 20×20。</p>
+  <div class="figrow">
+    <figure><svg viewBox="0 0 330 330" width="330" height="330" role="img" aria-label="24x24 网格模板"><rect x="46" y="34" width="240" height="240" fill="#fff" stroke="#111318" stroke-width="1.5"/><line x1="86" y1="34" x2="86" y2="274" stroke="#e8ebf1" stroke-width="1"/><line x1="46" y1="74" x2="286" y2="74" stroke="#e8ebf1" stroke-width="1"/><line x1="126" y1="34" x2="126" y2="274" stroke="#e8ebf1" stroke-width="1"/><line x1="46" y1="114" x2="286" y2="114" stroke="#e8ebf1" stroke-width="1"/><line x1="166" y1="34" x2="166" y2="274" stroke="#e8ebf1" stroke-width="1"/><line x1="46" y1="154" x2="286" y2="154" stroke="#e8ebf1" stroke-width="1"/><line x1="206" y1="34" x2="206" y2="274" stroke="#e8ebf1" stroke-width="1"/><line x1="46" y1="194" x2="286" y2="194" stroke="#e8ebf1" stroke-width="1"/><line x1="246" y1="34" x2="246" y2="274" stroke="#e8ebf1" stroke-width="1"/><line x1="46" y1="234" x2="286" y2="234" stroke="#e8ebf1" stroke-width="1"/><rect x="66" y="54" width="200" height="200" fill="none" stroke="#1f6feb" stroke-width="1.5" stroke-dasharray="7 5"/><line x1="166" y1="34" x2="166" y2="274" stroke="#1f6feb" stroke-width="1" stroke-dasharray="3 5"/><line x1="46" y1="154" x2="286" y2="154" stroke="#1f6feb" stroke-width="1" stroke-dasharray="3 5"/><path d="M66 74 A20 20 0 0 1 86 54" fill="none" stroke="#c0392b" stroke-width="2"/><text x="92" y="47" font-size="11" fill="#c0392b" font-family="ui-monospace,Consolas,monospace">r = 2 px</text><text x="166" y="145" font-size="10.5" fill="#1f6feb" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">20 x 20 有效区</text><line x1="46" y1="26" x2="286" y2="26" stroke="#c3c9d4" stroke-width="1"/><text x="166" y="21" font-size="11" fill="#5b6472" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">24 px</text><line x1="38" y1="34" x2="38" y2="274" stroke="#c3c9d4" stroke-width="1"/><text x="33" y="154" font-size="11" fill="#5b6472" text-anchor="middle" transform="rotate(-90 33 154)" font-family="ui-monospace,Consolas,monospace">24 px</text><rect x="46" y="292" width="14" height="10" fill="none" stroke="#1f6feb" stroke-width="1.5" stroke-dasharray="4 3"/><text x="66" y="300" font-size="10.5" fill="#5b6472" font-family="ui-monospace,Consolas,monospace">2 px 内边距 / 20x20 有效区</text><rect x="232" y="292" width="14" height="10" fill="none" stroke="#e8ebf1" stroke-width="1"/><text x="252" y="300" font-size="10.5" fill="#5b6472" font-family="ui-monospace,Consolas,monospace">4 px 参考线</text></svg><figcaption>网格模板：24 px 画板 · 2 px 内边距 · 20×20 有效区 · r = 2 px 外轮廓圆角</figcaption></figure>
+    <div style="flex:1 1 380px">
+      <h3>画板约定</h3>
+      <ul>
+        <li><b>画板</b>：24 × 24 px，坐标原点在左上角，X 向右、Y 向下；viewBox 必须为 <code>0 0 24 24</code>。</li>
+        <li><b>内边距</b>：四边各 2 px，有效区为 x∈[2,22]、y∈[2,22]（20 × 20）。任何图元的包围盒不得越界。</li>
+        <li><b>对齐</b>：几何中心 (12,12)；圆形、方形类元素必须在视觉上居中，光学补偿偏移不超过 0.5 px。</li>
+        <li><b>子网格</b>：1 px 为最小单位，坐标保留 ≤2 位小数；4 px 为对齐参考线（4 / 8 / 12 / 16 / 20）。</li>
+        <li><b>安全边距</b>：指示类图标（如需外挂角标）仍以 20×20 有效区为限，角标不得越出 2 px 边距。</li>
+      </ul>
+      <h3>为什么是 2 px</h3>
+      <p>24 px 图标在 16 / 20 / 24 px 三档渲染。2 px 边距在 16 px 档收缩为 1.33 px，仍能避免与相邻 UI 元素贴合；同时让 20 px 有效区与 1.5 px 线宽形成 ~13:1 的比例，保证圆角（2 px）在小尺寸下不被线宽吃掉。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s02">
+  <h2><span class="no">02</span>四种关键形状模板</h2>
+  <p class="lead">同一套图标里，容器型图形只有一个「视觉重量」。为此固定四种外接形状，面积差控制在 3.2% 以内。</p>
+  <div class="figrow" style="gap:14px">
+    <figure id="shape-circle"><svg viewBox="0 0 24 24" width="112" height="112"><rect x="0.6" y="0.6" width="22.8" height="22.8" fill="none" stroke="#dfe3ea" stroke-width="0.6" stroke-dasharray="1.6 1.6"/><circle cx="12" cy="12" r="10" fill="none" stroke="#1f6feb" stroke-width="1.5"/></svg><figcaption><b>圆形 ø20</b><br>314.16 px2<br><span style="color:#98a1ae">人物 / 状态</span></figcaption></figure><figure id="shape-square"><svg viewBox="0 0 24 24" width="112" height="112"><rect x="0.6" y="0.6" width="22.8" height="22.8" fill="none" stroke="#dfe3ea" stroke-width="0.6" stroke-dasharray="1.6 1.6"/><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="#1f6feb" stroke-width="1.5"/></svg><figcaption><b>正方形 18</b><br>324.00 px2<br><span style="color:#98a1ae">容器 / 图片</span></figcaption></figure><figure id="shape-h-rect"><svg viewBox="0 0 24 24" width="112" height="112"><rect x="0.6" y="0.6" width="22.8" height="22.8" fill="none" stroke="#dfe3ea" stroke-width="0.6" stroke-dasharray="1.6 1.6"/><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="#1f6feb" stroke-width="1.5"/></svg><figcaption><b>横向矩形 20×16</b><br>320.00 px2<br><span style="color:#98a1ae">建筑 / 面板</span></figcaption></figure><figure id="shape-v-rect"><svg viewBox="0 0 24 24" width="112" height="112"><rect x="0.6" y="0.6" width="22.8" height="22.8" fill="none" stroke="#dfe3ea" stroke-width="0.6" stroke-dasharray="1.6 1.6"/><rect x="4" y="2" width="16" height="20" rx="2" fill="none" stroke="#1f6feb" stroke-width="1.5"/></svg><figcaption><b>纵向矩形 16×20</b><br>320.00 px2<br><span style="color:#98a1ae">文档 / 手机</span></figcaption></figure>
+  </div>
+  <table>
+    <thead><tr><th>模板</th><th>尺寸</th><th>面积（px²）</th><th>适用对象</th><th>不得用于</th></tr></thead>
+    <tbody>
+      <tr><td>圆形</td><td class="n">ø 20（r = 10）</td><td class="n">314.16</td><td>人物头像、状态点、圆形徽章</td><td>方形容器、文档</td></tr>
+      <tr><td>正方形</td><td class="n">18 × 18（r = 2）</td><td class="n">324.00</td><td>方形容器、图片卡、二维码占位</td><td>按钮、标签（用矩形）</td></tr>
+      <tr><td>横向矩形</td><td class="n">20 × 16（r = 2）</td><td class="n">320.00</td><td>建筑、面板、横幅、输入框</td><td>头像、纵向文档</td></tr>
+      <tr><td>纵向矩形</td><td class="n">16 × 20（r = 2）</td><td class="n">320.00</td><td>文档、手机、纵向卡片</td><td>建筑、横向容器</td></tr>
+    </tbody>
+  </table>
+  <p class="note">面积基准 314–324 px²，极差 9.84 px²（3.1%）。方形取 18 而非 20，是因为等面积下正方形的视觉重量大于圆形；圆形取满 20 以补偿圆弧内收。<b>换形状不换重量</b>是本规范的第一条硬规则。</p>
+</section>
+
+<section id="s03">
+  <h2><span class="no">03</span>线宽、端点与圆角</h2>
+  <p class="lead">24 px 画板基准线宽 1.5 px；端点与拐角一律圆头圆角；矩形外轮廓圆角半径 2 px。</p>
+  <div class="figrow">
+    <figure><svg viewBox="0 0 300 150" width="316" height="158" role="img" aria-label="线宽与圆角标注"><text x="0" y="12" font-size="10" fill="#5b6472" font-family="ui-monospace,Consolas,monospace">cap / join = round</text><line x1="8" y1="34" x2="60" y2="34" stroke="#1f6feb" stroke-width="1.5" stroke-linecap="round"/><line x1="8" y1="52" x2="60" y2="52" stroke="#1f6feb" stroke-width="6" stroke-linecap="round" opacity="0.25"/><path d="M8 78 H44 A10 10 0 0 0 54 68 V52" stroke="#1f6feb" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="38" font-size="10" fill="#5b6472" font-family="ui-monospace,Consolas,monospace">1.5 px</text><text x="62" y="56" font-size="10" fill="#5b6472" font-family="ui-monospace,Consolas,monospace">6 px = 4 x stroke</text><text x="8" y="100" font-size="10" fill="#5b6472" font-family="ui-monospace,Consolas,monospace">r = 2 px outer / 1.25 px inner</text><rect x="168" y="24" width="112" height="112" fill="none" stroke="#dfe3ea" stroke-width="0.8" stroke-dasharray="2 2"/><path d="M176 72 V44 A16 16 0 0 1 192 28 H220" fill="none" stroke="#111318" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 72 V44 A16 16 0 0 1 192 28" fill="none" stroke="#c0392b" stroke-width="2"/><text x="196" y="22" font-size="10" fill="#c0392b" font-family="ui-monospace,Consolas,monospace">r = 2 (16 px @ x8)</text><line x1="176" y1="120" x2="272" y2="120" stroke="#1f6feb" stroke-width="1.5" stroke-linecap="round"/><text x="176" y="136" font-size="10" fill="#5b6472" font-family="ui-monospace,Consolas,monospace">stroke centered on path</text></svg><figcaption>线宽 1.5 px · 圆头圆角 · 外圆角 r = 2 px</figcaption></figure>
+    <div style="flex:1 1 400px">
+      <h3>线宽规则</h3>
+      <table>
+        <thead><tr><th>渲染尺寸</th><th>线宽</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td class="n">24 px（基准）</td><td class="n">1.5 px</td><td>所有源文件按此绘制</td></tr>
+          <tr><td class="n">20 px</td><td class="n">1.5 px</td><td>不缩放线宽；按比例缩放会得到 1.25 px，1x 屏出现灰边</td></tr>
+          <tr><td class="n">16 px</td><td class="n">1.5 px</td><td>图元 ≤8 个时保持 1.5；超过 8 个降为 1.25 px 防止糊连</td></tr>
+          <tr><td class="n">32 / 48 px</td><td class="n">1.5 × 尺寸 / 24</td><td>放大档等比放大线宽，维持比例（32 → 2.0，48 → 3.0）</td></tr>
+        </tbody>
+      </table>
+      <p><b>为什么小尺寸不缩线宽：</b>1.5 px 在 16 px 档占宽 9.4%，与 24 px 档的 6.25% 相比略重，但避免了 1.25 px 落在非整像素上产生的灰边。视觉上「略重」比「发灰」可接受。</p>
+      <h3>端点与拐角</h3>
+      <ul>
+        <li>端点：<code>stroke-linecap="round"</code>；线段长度 ≥ 线宽，避免圆头被吃成点。</li>
+        <li>拐角：<code>stroke-linejoin="round"</code>；交叉线不打断、不留缺口。</li>
+        <li>外轮廓圆角：矩形类外形 <b>r = 2 px</b>；内圆角按 <b>r内 = r外 − 线宽/2 = 1.25 px</b> 自动形成（描边居中于路径）。</li>
+        <li>非矩形外轮廓（盾牌下尖、箭头尖端）不强制 2 px，用 round join 收口；但直线段之间的转角仍按 r ≤ 2 处理。</li>
+        <li>直角外框（r = 0）属于违规，见第 06 节 <code>corner-radius</code> 对照。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s04">
+  <h2><span class="no">04</span>线性 / 面性两态与转换规则</h2>
+  <p class="lead">线性（line）是默认态，面性（fill）是选中态。两态共享同一套锚点与包围盒，只改变「着色方式」。</p>
+  <div class="figrow" style="gap:16px">
+    <div class="grid2" style="flex:1 1 560px;gap:12px"><div><div class="trio" style="grid-template-columns:1fr 1fr"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-doc-line"><path d="M14.5 2.75h-8a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.25ZM14.5 2.75V6.25a2 2 0 0 0 2 2h3M8 12.25h7M8 15.75h5"/></svg><div class="cap">ic-doc-line（默认态）</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-doc-fill"><path d="M14.5 2.75h-8a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.25ZM8 11.25h7v2H8ZM8 14.75h5v2H8Z" fill-rule="evenodd" clip-rule="evenodd"/></svg><div class="cap">ic-doc-fill（选中态）</div></div></div></div><div><div class="trio" style="grid-template-columns:1fr 1fr"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-chat-line"><path d="M4.75 4.75h14.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3v-3H4.75a2 2 0 0 1-2-2V6.75a2 2 0 0 1 2-2ZM8.5 10.75h.01M12 10.75h.01M15.5 10.75h.01"/></svg><div class="cap">ic-chat-line（默认态）</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-chat-fill"><path d="M4.75 4.75h14.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3v-3H4.75a2 2 0 0 1-2-2V6.75a2 2 0 0 1 2-2ZM8 9.75h2v2H8ZM11.5 9.75h2v2h-2ZM15 9.75h2v2h-2Z" fill-rule="evenodd" clip-rule="evenodd"/></svg><div class="cap">ic-chat-fill（选中态）</div></div></div></div></div>
+  </div>
+  <h3>转换规则</h3>
+  <ol>
+    <li><b>同框：</b>两态包围盒必须完全一致（差异 ≤ 0.5 px），同一图标在两态之间切换时不得发生位移。</li>
+    <li><b>描边转为留白：</b>线性态的内部细节（窗、字行、圆点、穿孔）在面性态改为镂空留白，使用 <code>fill-rule="evenodd"</code> 的同一路径实现，不新增元素。</li>
+    <li><b>面性不描边：</b>面性态删除全部 <code>stroke</code> 属性，只保留 <code>fill="currentColor"</code>。</li>
+    <li><b>不新增语义：</b>面性态不得出现线性态没有的图形元素；允许删去宽度 < 1 px 的装饰细节。</li>
+    <li><b>着色面积上限：</b>面性态着色面积不超过有效区的 60%，否则选中时压过文字层级。</li>
+    <li><b>不改色：</b>两态都只使用 <code>currentColor</code>；选中态由父级颜色表达，图标本身不写死颜色。</li>
+  </ol>
+  <p class="note">两态不是两个图标文件的两套画法，而是同一几何的一次着色切换：<code>stroke</code> ↔ <code>fill</code>。任何需要「重新画一遍」的图标说明隐喻选错了，回到第 05 节重选隐喻。</p>
+</section>
+
+<section id="s05">
+  <h2><span class="no">05</span>视角、隐喻与商标边界</h2>
+  <p class="lead">一律正视（正交投影），不用透视、不用厚度、不用 3D；同一概念全局只用一个隐喻；不得使用或模仿任何第三方商标图形。</p>
+  <h3>视角规则</h3>
+  <ul>
+    <li>所有立体语义（建筑、文档、盾牌）压平成正视投影，只保留正面轮廓；不画顶面、侧面与阴影。</li>
+    <li>不使用渐变、投影、内发光；只用单色（currentColor）与实心/镂空两种关系表达层级。</li>
+    <li>不使用等轴测（isometric）、不做「伪 3D」立方体柱，见第 06 节 <code>no-perspective</code> 对照。</li>
+    <li>透视或厚度带来的第二组轮廓线会让 16 px 档糊成灰块，这是视角规则在技术上的原因。</li>
+  </ul>
+  <h3>概念 → 图形隐喻对照表</h3>
+  <table id="metaphor-table">
+    <thead><tr><th>概念</th><th>唯一隐喻</th><th>几何构成</th><th>不再使用（同概念禁区）</th></tr></thead>
+    <tbody>
+      <tr class="metaphor"><td class="n">企业 company</td><td><b>建筑立面</b></td><td>圆角矩形 (20×16) + 两扇窗 + 门洞留白</td><td>地球、办公楼群、含字母的楼体</td></tr><tr class="metaphor"><td class="n">个人 user</td><td><b>人像胸像</b></td><td>头部圆 ø7 + 肩部半圆弧，胸像不露全躯干</td><td>西装半身像、真实头像照片</td></tr><tr class="metaphor"><td class="n">匹配 match</td><td><b>双环相交</b></td><td>两个 ø11 圆相交，重叠区即「匹配」</td><td>拼图块、靶心、心形</td></tr><tr class="metaphor"><td class="n">商机/成交 deal</td><td><b>双向交换箭头</b></td><td>两条反向箭头，上下各一条，长度 14 px</td><td>握手、钞票、¥ 符号、礼盒</td></tr><tr class="metaphor"><td class="n">洽谈 chat</td><td><b>对话气泡</b></td><td>圆角气泡 + 三角尾巴 + 3 个输入点</td><td>两个气泡、电话听筒、@ 符号</td></tr><tr class="metaphor"><td class="n">保密 shield</td><td><b>盾牌</b></td><td>盾形正视轮廓，无厚度、无内部锁孔</td><td>盾 + 锁组合、钥匙、指纹</td></tr><tr class="metaphor"><td class="n">标签/分类 tag</td><td><b>吊牌</b></td><td>圆角方 + 穿孔，45° 斜置但不加 transform</td><td>价格牌、丝带奖章、书签</td></tr><tr class="metaphor"><td class="n">文档/SOP doc</td><td><b>折角文稿</b></td><td>纵向矩形 16×20 + 右上折角 + 两行正文</td><td>书本、文件夹堆叠、多页叠放</td></tr><tr class="metaphor"><td class="n">数据/驾驶舱 stat</td><td><b>柱状图</b></td><td>水平基线 + 三根不等高竖柱</td><td>饼图、仪表盘指针、3D 柱、折线</td></tr><tr class="metaphor"><td class="n">设置 setting</td><td><b>推子</b></td><td>三条轨道 + 三个旋钮，位置错开表示可调</td><td>齿轮（与系统「设置」混淆）、扳手</td></tr>
+    </tbody>
+  </table>
+  <h3>商标边界</h3>
+  <ul>
+    <li>全部图形按本规范的几何参数自绘，不描摹、不临摹任何现有图标库或品牌标识。</li>
+    <li>不使用含商标含义的字母（如品牌首字母）、吉祥物、独特配色作为识别要素。</li>
+    <li>盾牌、齿轮、对话气泡等多品牌共用的通用几何可安全使用；但不得复制某品牌的特定缺口、比例或组合方式。</li>
+    <li>交付前做一次商标检索与近似度目视比对，结论记录在评审清单（见第 08 节 C12）。</li>
+  </ul>
+</section>
+
+<section id="s06">
+  <h2><span class="no">06</span>十个示范图标与正误对照</h2>
+  <p class="lead">每个概念给出「线性正确版 / 面性正确版 / 错误版」三张图。错误版只违反一条规则，用于评审与自检脚本断言。</p>
+  <div class="icon-card" id="card-company"><div class="hd"><b>01 企业</b><span class="mono">ic-company</span><span>隐喻：建筑立面（门 + 两层窗）</span></div><div class="trio"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-company-line"><path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2ZM8.5 8h2v2h-2ZM13.5 8h2v2h-2ZM10 21v-5h4v5"/></svg><div class="cap"><b class="ok">正确</b> ic-company-line.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-company-fill"><path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2ZM8.5 8h2v2h-2ZM13.5 8h2v2h-2ZM10 16h4v5h-4Z" fill-rule="evenodd" clip-rule="evenodd"/></svg><div class="cap"><b class="ok">正确</b> ic-company-fill.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-company-line"><path d="M5 3h14v18H5ZM8.5 8h2v2h-2ZM13.5 8h2v2h-2ZM10 21v-5h4v5"/></svg><div class="cap"><b class="bad">错误</b> ic-company-line-wrong-corner.svg</div></div></div><div class="violation"><b>corner-radius</b> — 外轮廓直角，圆角半径 0（规范要求 2 px）<br><span class="mono" style="font-size:11.5px">icons/wrong/ic-company-line-wrong-corner.svg</span></div></div><div class="icon-card" id="card-user"><div class="hd"><b>02 个人</b><span class="mono">ic-user</span><span>隐喻：人像胸像（头 + 肩弧）</span></div><div class="trio"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-user-line"><path d="M12 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><div class="cap"><b class="ok">正确</b> ic-user-line.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-user-fill"><path d="M12 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM5 21c0-3.9 3.1-7 7-7s7 3.1 7 7Z"/></svg><div class="cap"><b class="ok">正确</b> ic-user-fill.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-user-line"><path d="M12 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><div class="cap"><b class="bad">错误</b> ic-user-line-wrong-stroke.svg</div></div></div><div class="violation"><b>stroke-width</b> — 24 px 尺寸下用 1 px 线宽（规范要求 1.5 px）<br><span class="mono" style="font-size:11.5px">icons/wrong/ic-user-line-wrong-stroke.svg</span></div></div><div class="icon-card" id="card-match"><div class="hd"><b>03 匹配</b><span class="mono">ic-match</span><span>隐喻：双环相交（相交区即匹配）</span></div><div class="trio"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-match-line"><path d="M8.5 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM15.5 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11"/></svg><div class="cap"><b class="ok">正确</b> ic-match-line.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-match-fill"><path d="M8.5 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM15.5 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11" fill-rule="evenodd" clip-rule="evenodd"/></svg><div class="cap"><b class="ok">正确</b> ic-match-fill.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-match-line"><path d="M8.5 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM15.5 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11"/></svg><div class="cap"><b class="bad">错误</b> ic-match-line-wrong-viewbox.svg</div></div></div><div class="violation"><b>viewBox</b> — viewBox 用了 0 0 20 20，图标被裁切（规范要求 0 0 24 24）<br><span class="mono" style="font-size:11.5px">icons/wrong/ic-match-line-wrong-viewbox.svg</span></div></div><div class="icon-card" id="card-deal"><div class="hd"><b>04 商机/成交</b><span class="mono">ic-deal</span><span>隐喻：双向交换箭头（需求与供给对齐）</span></div><div class="trio"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-deal-line"><path d="M4 9H18M15 6L18 9L15 12M20 15H6M9 12L6 15L9 18"/></svg><div class="cap"><b class="ok">正确</b> ic-deal-line.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-deal-fill"><path d="M3 7.5h11v3H3zM14 6l4 3-4 3zM21 13.5H10v3h11zM10 12l-4 3 4 3z"/></svg><div class="cap"><b class="ok">正确</b> ic-deal-fill.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-deal-line"><path d="M4 9H18M15 6L18 9L15 12M20 15H6M9 12L6 15L9 18" transform="translate(1.5 2)"/></svg><div class="cap"><b class="bad">错误</b> ic-deal-line-wrong-transform.svg</div></div></div><div class="violation"><b>no-transform</b> — 路径带 transform 位移，导出后无法被 Figma 变量正确缩放<br><span class="mono" style="font-size:11.5px">icons/wrong/ic-deal-line-wrong-transform.svg</span></div></div><div class="icon-card" id="card-chat"><div class="hd"><b>05 洽谈</b><span class="mono">ic-chat</span><span>隐喻：对话气泡（含输入点）</span></div><div class="trio"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-chat-line"><path d="M4.75 4.75h14.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3v-3H4.75a2 2 0 0 1-2-2V6.75a2 2 0 0 1 2-2ZM8.5 10.75h.01M12 10.75h.01M15.5 10.75h.01"/></svg><div class="cap"><b class="ok">正确</b> ic-chat-line.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-chat-fill"><path d="M4.75 4.75h14.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3v-3H4.75a2 2 0 0 1-2-2V6.75a2 2 0 0 1 2-2ZM8 9.75h2v2H8ZM11.5 9.75h2v2h-2ZM15 9.75h2v2h-2Z" fill-rule="evenodd" clip-rule="evenodd"/></svg><div class="cap"><b class="ok">正确</b> ic-chat-fill.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-chat-line"><g><path d="M4.75 4.75h14.5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3v-3H4.75a2 2 0 0 1-2-2V6.75a2 2 0 0 1 2-2ZM8.5 10.75h.01M12 10.75h.01M15.5 10.75h.01"/></g></svg><div class="cap"><b class="bad">错误</b> ic-chat-line-wrong-group.svg</div></div></div><div class="violation"><b>no-group</b> — 用一个多余 <g> 包裹路径，路径未合并为单层<br><span class="mono" style="font-size:11.5px">icons/wrong/ic-chat-line-wrong-group.svg</span></div></div><div class="icon-card" id="card-shield"><div class="hd"><b>06 保密</b><span class="mono">ic-shield</span><span>隐喻：盾牌（正立面，无厚度）</span></div><div class="trio"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-shield-line"><path d="M6.2 3.2h11.6a2 2 0 0 1 2 2v5.6c0 4.1-2.9 7.7-7 9.1l-.8.3-.8-.3c-4.1-1.4-7-5-7-9.1V5.2a2 2 0 0 1 2-2Z"/></svg><div class="cap"><b class="ok">正确</b> ic-shield-line.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-shield-fill"><path d="M6.2 3.2h11.6a2 2 0 0 1 2 2v5.6c0 4.1-2.9 7.7-7 9.1l-.8.3-.8-.3c-4.1-1.4-7-5-7-9.1V5.2a2 2 0 0 1 2-2Z"/></svg><div class="cap"><b class="ok">正确</b> ic-shield-fill.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#1F6FEB" role="img" aria-label="ic-shield-fill"><path d="M6.2 3.2h11.6a2 2 0 0 1 2 2v5.6c0 4.1-2.9 7.7-7 9.1l-.8.3-.8-.3c-4.1-1.4-7-5-7-9.1V5.2a2 2 0 0 1 2-2Z"/></svg><div class="cap"><b class="bad">错误</b> ic-shield-fill-wrong-color.svg</div></div></div><div class="violation"><b>currentColor</b> — 写死十六进制颜色 #1F6FEB，未使用 currentColor，无法随主题变色<br><span class="mono" style="font-size:11.5px">icons/wrong/ic-shield-fill-wrong-color.svg</span></div></div><div class="icon-card" id="card-tag"><div class="hd"><b>07 标签/分类</b><span class="mono">ic-tag</span><span>隐喻：吊牌（圆角方 + 穿孔）</span></div><div class="trio"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-tag-line"><path d="M13.41 3.34L20.66 10.59A2 2 0 0 1 20.66 13.41L13.41 20.66A2 2 0 0 1 10.59 20.66L3.34 13.41A2 2 0 0 1 3.34 10.59L10.59 3.34A2 2 0 0 1 13.41 3.34ZM12 6.1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/></svg><div class="cap"><b class="ok">正确</b> ic-tag-line.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-tag-fill"><path d="M13.41 3.34L20.66 10.59A2 2 0 0 1 20.66 13.41L13.41 20.66A2 2 0 0 1 10.59 20.66L3.34 13.41A2 2 0 0 1 3.34 10.59L10.59 3.34A2 2 0 0 1 13.41 3.34ZM12 6.1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3" fill-rule="evenodd" clip-rule="evenodd"/></svg><div class="cap"><b class="ok">正确</b> ic-tag-fill.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-tag-line"><path d="M13.83 0.75 L23.25 10.17 A2 2 0 0 1 23.25 13.83 L13.83 23.25 A2 2 0 0 1 10.17 23.25 L0.75 13.83 A2 2 0 0 1 0.75 10.17 L10.17 0.75 A2 2 0 0 1 13.83 0.75 Z M12 4.34 a1.5 1.5 0 1 0 0 3.9 a1.5 1.5 0 0 0 0 -3.9"/></svg><div class="cap"><b class="bad">错误</b> ic-tag-line-wrong-padding.svg</div></div></div><div class="violation"><b>padding</b> — 图形铺满 0–24 画板，未留 2 px 内边距（有效区应为 20×20）<br><span class="mono" style="font-size:11.5px">icons/wrong/ic-tag-line-wrong-padding.svg</span></div></div><div class="icon-card" id="card-doc"><div class="hd"><b>08 文档/SOP</b><span class="mono">ic-doc</span><span>隐喻：折角文稿（两行正文）</span></div><div class="trio"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-doc-line"><path d="M14.5 2.75h-8a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.25ZM14.5 2.75V6.25a2 2 0 0 0 2 2h3M8 12.25h7M8 15.75h5"/></svg><div class="cap"><b class="ok">正确</b> ic-doc-line.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-doc-fill"><path d="M14.5 2.75h-8a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.25ZM8 11.25h7v2H8ZM8 14.75h5v2H8Z" fill-rule="evenodd" clip-rule="evenodd"/></svg><div class="cap"><b class="ok">正确</b> ic-doc-fill.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-doc-line"><path d="M14.5 2.75h-8a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.25ZM14.5 2.75V6.25a2 2 0 0 0 2 2h3M8 12.25h7M8 15.75h5" fill="currentColor" fill-opacity="0.12"/></svg><div class="cap"><b class="bad">错误</b> ic-doc-line-wrong-ghost.svg</div></div></div><div class="violation"><b>style-separation</b> — 线性态叠了 12% 面性底（fill+stroke 混用），破坏「线性默认 / 面性选中」的两态规则<br><span class="mono" style="font-size:11.5px">icons/wrong/ic-doc-line-wrong-ghost.svg</span></div></div><div class="icon-card" id="card-stat"><div class="hd"><b>09 数据/驾驶舱</b><span class="mono">ic-stat</span><span>隐喻：柱状图（基线与三根柱）</span></div><div class="trio"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-stat-line"><path d="M3.5 20h17M7 20V13M12 20V6M17 20V10"/></svg><div class="cap"><b class="ok">正确</b> ic-stat-line.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-stat-fill"><path d="M5.5 12.5h3v8h-3zM10.5 5.5h3v15h-3zM15.5 9.5h3v11h-3z"/></svg><div class="cap"><b class="ok">正确</b> ic-stat-fill.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-stat-line"><path d="M6 20V13h3v7zM6 13l1.5-1.5h3L9 13zM9 13l1.5-1.5v7L9 20zM10.5 20V9h3v11zM10.5 9l1.5-1.5h3L13.5 9zM13.5 9l1.5-1.5v11L13.5 20zM15 20V11h3v9zM15 11l1.5-1.5h3L18 11zM18 11l1.5-1.5v9L18 20z"/></svg><div class="cap"><b class="bad">错误</b> ic-stat-line-wrong-perspective.svg</div></div></div><div class="violation"><b>no-perspective</b> — 柱子画成等轴测立方体（顶面 + 侧面），违反「一律正视、不用透视与 3D」<br><span class="mono" style="font-size:11.5px">icons/wrong/ic-stat-line-wrong-perspective.svg</span></div></div><div class="icon-card" id="card-setting"><div class="hd"><b>10 设置</b><span class="mono">ic-setting</span><span>隐喻：推子（三条轨道 + 三个旋钮）</span></div><div class="trio"><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-setting-line"><path d="M3 7h3M10 7h11M3 12h11M18 12h3M3 17h4M11 17h10M8 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4M16 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg><div class="cap"><b class="ok">正确</b> ic-setting-line.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-setting-fill"><path d="M3 6.25h4v1.5H3zM10 6.25h11v1.5H10zM3 11.25h12v1.5H3zM18 11.25h3v1.5h-3zM3 16.25h5v1.5H3zM11 16.25h10v1.5H11zM8 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4M16 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg><div class="cap"><b class="ok">正确</b> ic-setting-fill.svg</div></div><div class="shot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-setting-fill"><path d="M3 6.25h4v1.5H3zM10 6.25h11v1.5H10zM3 11.25h12v1.5H3zM18 11.25h3v1.5h-3zM3 16.25h5v1.5H3zM11 16.25h10v1.5H11zM8 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4M16 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg><div class="cap"><b class="bad">错误</b> Icon_Setting_Fill_Wrong.svg</div></div></div><div class="violation"><b>naming</b> — 文件名用了大写与下划线且顺序错乱（规范要求全小写短横线 ic-对象-风格.svg）<br><span class="mono" style="font-size:11.5px">icons/wrong/Icon_Setting_Fill_Wrong.svg</span></div></div>
+</section>
+
+<section id="s07">
+  <h2><span class="no">07</span>命名规则</h2>
+  <p class="lead">全小写 + 短横线，格式 <code>ic-对象-风格</code>，风格只有 <code>line</code> 与 <code>fill</code> 两个值。</p>
+  <h3>规则</h3>
+  <ul>
+    <li>前缀固定 <code>ic-</code>（icon），分隔符只用短横线 <code>-</code>，全小写，不含空格、下划线、点号。</li>
+    <li><code>对象</code> 用英文名词，多词时用短横线连接，全库同一概念只用同一个词。</li>
+    <li><code>风格</code> 只能是 <code>line</code>（默认态）或 <code>fill</code>（选中态）。</li>
+    <li>文件名不带尺寸、版本、序号、状态词；尺寸走导出预设，版本走 Git / Figma 版本历史。</li>
+    <li>正则：<code>^ic-[a-z0-9]+(-[a-z0-9]+)*-(line|fill)\.svg$</code></li>
+  </ul>
+  <table id="naming-table">
+    <thead><tr><th>文件名</th><th>判定</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr class="naming"><td class="mono">ic-company-line.svg</td><td class="ok">合规</td><td>标准两段式：对象 + 风格</td></tr><tr class="naming"><td class="mono">ic-company-fill.svg</td><td class="ok">合规</td><td>同一对象的面性态，对象词保持一致</td></tr><tr class="naming"><td class="mono">ic-user-line.svg</td><td class="ok">合规</td><td>单音节对象，最短合法名</td></tr><tr class="naming"><td class="mono">ic-doc-line.svg</td><td class="ok">合规</td><td>缩写对象全库统一，不再出现 document</td></tr><tr class="naming"><td class="mono">ic-stat-fill.svg</td><td class="ok">合规</td><td>面性态可单独交付</td></tr><tr class="naming"><td class="mono">ic-setting-line.svg</td><td class="ok">合规</td><td>长词不拆、不加序号</td></tr><tr class="naming"><td class="mono">ic-company-light.svg</td><td class="bad">不合规</td><td>风格枚举只有 line / fill，light 不是合法值</td></tr><tr class="naming"><td class="mono">ic-Company-Line.svg</td><td class="bad">不合规</td><td>出现大写，违反全小写</td></tr><tr class="naming"><td class="mono">company_line.svg</td><td class="bad">不合规</td><td>缺 ic- 前缀，且用了下划线</td></tr><tr class="naming"><td class="mono">ic-company-line-v2.svg</td><td class="bad">不合规</td><td>版本号不进入文件名，版本走 Git / Figma 历史</td></tr><tr class="naming"><td class="mono">ic-company-line@24.svg</td><td class="bad">不合规</td><td>尺寸不进入文件名，尺寸走导出预设</td></tr><tr class="naming"><td class="mono">ic-match-selected.svg</td><td class="bad">不合规</td><td>状态词不属于风格枚举，选中态用 fill</td></tr><tr class="naming"><td class="mono">icon-company-line.svg</td><td class="bad">不合规</td><td>前缀必须是 ic-，不是 icon-</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s08">
+  <h2><span class="no">08</span>SVG 导出规格与检查清单</h2>
+  <p class="lead">viewBox <code>0 0 24 24</code>、颜色 <code>currentColor</code>、单路径、无分组、无 transform。以下为交付文件的实际源码。</p>
+  <h3>线性态导出样例（ic-company-line.svg）</h3>
+  <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ic-company-line"&gt;&lt;path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2ZM8.5 8h2v2h-2ZM13.5 8h2v2h-2ZM10 21v-5h4v5"/&gt;&lt;/svg&gt;</code></pre>
+  <h3>面性态导出样例（ic-company-fill.svg）</h3>
+  <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="ic-company-fill"&gt;&lt;path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2ZM8.5 8h2v2h-2ZM13.5 8h2v2h-2ZM10 16h4v5h-4Z" fill-rule="evenodd" clip-rule="evenodd"/&gt;&lt;/svg&gt;</code></pre>
+  <h3>使用方式</h3>
+  <pre><code>&lt;!-- 1) 直接内联：颜色由父级 color 决定，默认 line，选中换 fill --&gt;
+&lt;button class="nav-item" style="color:#3b4350"&gt;
+  &lt;svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"&gt;
+    &lt;path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2ZM8.5 8h2v2h-2ZM13.5 8h2v2h-2ZM10 21v-5h4v5"
+          fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round"/&gt;
+  &lt;/svg&gt;
+  企业空间
+&lt;/button&gt;
+
+/* 2) 选中态：只换文件（line -&gt; fill），不换颜色变量 */
+.nav-item.is-active .ico-line { display:none }
+.nav-item.is-active .ico-fill { display:block }
+.nav-item.is-active { color:#1f6feb }</code></pre>
+  <h3>导出检查清单</h3>
+  <p class="how" style="color:var(--muted);font-size:12.5px">每条都能用文本检索或脚本断言；本仓库 <code>scripts/check_svg.py</code> 自动校验 C01–C06、C08–C11、C13、C15；C07 目视、C12 人工商标比对。</p>
+  <ul id="export-checklist" class="checklist" style="list-style:none;padding-left:0">
+    <li class="check" data-id="C01"><span class="id">C01</span>viewBox 必须为 <code>0 0 24 24</code> <span class="how">· 文本检索 viewBox="0 0 24 24"</span></li><li class="check" data-id="C02"><span class="id">C02</span>颜色只用 <code>currentColor</code>；不得出现 #rrggbb、rgb()、命名色 <span class="how">· 文本检索 + 正则</span></li><li class="check" data-id="C03"><span class="id">C03</span>不得出现 <code>transform</code> 属性（translate/scale/rotate/matrix/skew） <span class="how">· 文本检索</span></li><li class="check" data-id="C04"><span class="id">C04</span>不得出现 <code>&lt;g&gt;</code> 分组；路径合并为单个 <code>&lt;path&gt;</code> <span class="how">· 计数 path 元素 = 1</span></li><li class="check" data-id="C05"><span class="id">C05</span>线性态 <code>fill="none"</code>；面性态 <code>fill="currentColor"</code>；两态不得混用 <span class="how">· 文本检索</span></li><li class="check" data-id="C06"><span class="id">C06</span><code>stroke-width="1.5"</code>，<code>stroke-linecap</code> 与 <code>stroke-linejoin</code> 均为 <code>round</code> <span class="how">· 文本检索</span></li><li class="check" data-id="C07"><span class="id">C07</span>矩形外轮廓圆角 r = 2 px，不得直角外框（r = 0） <span class="how">· 目视 + 路径弧命令检查</span></li><li class="check" data-id="C08"><span class="id">C08</span>图元包围盒落在 2..22 内，四周留白 ≥ 2 px <span class="how">· 脚本解析坐标求 bbox</span></li><li class="check" data-id="C09"><span class="id">C09</span>坐标保留 ≤ 2 位小数，不使用科学计数法 <span class="how">· 正则</span></li><li class="check" data-id="C10"><span class="id">C10</span>不带 <code>style=""</code>、不带内联 <code>&lt;style&gt;</code> 或 class <span class="how">· 文本检索</span></li><li class="check" data-id="C11"><span class="id">C11</span>不含 <code>&lt;image&gt;</code> / <code>&lt;text&gt;</code> / <code>&lt;filter&gt;</code> / <code>&lt;mask&gt;</code> / <code>&lt;use&gt;</code> <span class="how">· 文本检索</span></li><li class="check" data-id="C12"><span class="id">C12</span>无第三方商标近似（全部自绘，附商标检索与目视比对记录） <span class="how">· 人工</span></li><li class="check" data-id="C13"><span class="id">C13</span>文件名匹配 <code>^ic-[a-z0-9]+(-[a-z0-9]+)*-(line|fill).svg$</code> <span class="how">· 正则</span></li><li class="check" data-id="C14"><span class="id">C14</span>单文件 ≤ 2 KB，可直接粘贴进 Figma 成为矢量层 <span class="how">· 文件大小 + 目视</span></li><li class="check" data-id="C15"><span class="id">C15</span>根节点含 <code>xmlns</code>，并带 <code>role="img"</code> 与 <code>aria-label</code> <span class="how">· 文本检索</span></li>
+  </ul>
+</section>
+
+<section id="s09">
+  <h2><span class="no">09</span>Figma 组件模板与页面结构</h2>
+  <p class="lead">规范页在 Figma 中对应一个页面「09 图标规范」与一个组件集 <code>ic / base</code>。以下结构可直接照建，逐步导入步骤见仓库 <code>figma/README.md</code>。</p>
+  <table>
+    <thead><tr><th>Frame / 组件</th><th>类型</th><th>尺寸</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">09 图标规范</td><td>Page</td><td class="n">—</td><td>本规范全部区块</td></tr>
+      <tr><td class="mono">grid/template-24</td><td>Frame</td><td class="n">240 × 240</td><td>网格模板：画板、2 px 边距、中心十字、4 px 参考线</td></tr>
+      <tr><td class="mono">grid/key-shapes</td><td>Frame</td><td class="n">240 × 80</td><td>四种关键形状（ø20 / 18 / 20×16 / 16×20）</td></tr>
+      <tr><td class="mono">grid/stroke-corner</td><td>Frame</td><td class="n">240 × 80</td><td>1.5 px 线宽、round 端点/拐角、r = 2 圆角标注</td></tr>
+      <tr><td class="mono">ic / base</td><td>Component Set</td><td class="n">24 × 24</td><td>20 个变体：10 个概念 × {Style: line / fill}</td></tr>
+      <tr><td class="mono">compare/01-company … 10-setting</td><td>Frame ×10</td><td class="n">360 × 140</td><td>每个概念一张正误对照卡（正确 line、正确 fill、错误版 + 违规说明）</td></tr>
+      <tr><td class="mono">doc/metaphor · doc/naming · doc/checklist</td><td>Frame ×3</td><td class="n">A4 宽</td><td>概念→隐喻表、命名规则表、导出检查清单</td></tr>
+    </tbody>
+  </table>
+  <h3>组件变体属性</h3>
+  <ul>
+    <li>组件名：<code>ic/{对象}</code>，变体属性 <code>Style</code>，值 <code>line</code> / <code>fill</code>（默认 <code>line</code>）。</li>
+    <li>命名即交付名：组件「Company」+ Style=line → <code>ic-company-line</code>，与 SVG 文件名一一对应。</li>
+    <li>导出预设：<code>SVG</code>，<b>勾选 Include “id” attribute 关闭</b>、Outline stroke 关闭、颜色走 currentColor（Figma 导出时把填充改为 <code>currentColor</code> 或用本仓库脚本后处理）。</li>
+    <li>尺寸预设：16 / 20 / 24 / 32 px 四档，均从同一 24 px 源缩放。</li>
+  </ul>
+  <p class="note">本仓库的 SVG 可直接拖入 Figma：<code>File → Place image</code> 或直接粘贴 SVG 源码。成组后 <code>Create component set</code> 即得 <code>ic / base</code>，再用第 04 节的转换规则核对两态 bbox 一致性。</p>
+</section>
+
+<section id="s10">
+  <h2><span class="no">10</span>仓库结构与复现</h2>
+  <pre class="filetree"><code>2725/
+├─ icons/                10 × line + 10 × fill（正确版，共 20 个 SVG）
+│  ├─ manifest.json      概念 → 文件 → 隐喻清单
+│  └─ wrong/             10 个错误版 + manifest.json（逐条违规说明）
+├─ spec/
+│  ├─ icon-spec.html     本规范页（自包含，双击即看）
+│  ├─ icon-spec.pdf      同样的 A4 版
+│  └─ _template.html     生成用模板
+├─ figma/README.md       Figma 页面结构 + 10 分钟导入步骤
+├─ scripts/
+│  ├─ build_icons.cjs    几何参数 → 30 个 SVG（本规范的「可执行版」）
+│  ├─ build_spec.cjs     模板 + 图标 → spec/icon-spec.html
+│  ├─ build_preview.cjs  大图预览（视觉 QA）
+│  ├─ check_svg.py       AC4 与结构断言（20 正确 + 10 错误）
+│  └─ check_spec.py      规范页完整性断言
+├─ docs/checks/          自检日志与截图（真实运行输出）
+├─ README.md             安装、运行、逐条测试与预期输出
+└─ REVIEW.md             验收条款逐条对照与实测值</code></pre>
+  <h3>复现命令</h3>
+  <pre><code># 1. 重新生成 30 个 SVG（无依赖）
+node scripts/build_icons.cjs
+# 2. 重新生成规范页
+node scripts/build_spec.cjs
+# 3. AC4 与结构自检（Python 仅用标准库）
+python scripts/check_svg.py
+# 4. 规范页完整性自检
+python scripts/check_spec.py
+# 预期：两条 OK 末行 + exit 0</code></pre>
+  <p class="note">构建与自检均无第三方依赖（Python 仅用标准库）。<code>scripts/build_icons.cjs</code> 的几何参数即本规范的可执行版本：改规范先改脚本，再重生成 SVG。</p>
+</section>
+
+<footer>图标设计规范 v1.0 · S2-BRAND-009 · 全部图形自绘，示例企业与人物均为虚构 · 生成时间 2026-12-13 02:25 UTC</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "spec": "S2-BRAND-009",
+  "viewBox": "0 0 24 24",
+  "strokeWidth": 1.5,
+  "concepts": [
+    {
+      "id": "company",
+      "zh": "企业",
+      "metaphor": "建筑立面（门 + 两层窗）",
+      "line": "icons/ic-company-line.svg",
+      "fill": "icons/ic-company-fill.svg"
+    },
+    {
+      "id": "user",
+      "zh": "个人",
+      "metaphor": "人像胸像（头 + 肩弧）",
+      "line": "icons/ic-user-line.svg",
+      "fill": "icons/ic-user-fill.svg"
+    },
+    {
+      "id": "match",
+      "zh": "匹配",
+      "metaphor": "双环相交（相交区即匹配）",
+      "line": "icons/ic-match-line.svg",
+      "fill": "icons/ic-match-fill.svg"
+    },
+    {
+      "id": "deal",
+      "zh": "商机/成交",
+      "metaphor": "双向交换箭头（需求与供给对齐）",
+      "line": "icons/ic-deal-line.svg",
+      "fill": "icons/ic-deal-fill.svg"
+    },
+    {
+      "id": "chat",
+      "zh": "洽谈",
+      "metaphor": "对话气泡（含输入点）",
+      "line": "icons/ic-chat-line.svg",
+      "fill": "icons/ic-chat-fill.svg"
+    },
+    {
+      "id": "shield",
+      "zh": "保密",
+      "metaphor": "盾牌（正立面，无厚度）",
+      "line": "icons/ic-shield-line.svg",
+      "fill": "icons/ic-shield-fill.svg"
+    },
+    {
+      "id": "tag",
+      "zh": "标签/分类",
+      "metaphor": "吊牌（圆角方 + 穿孔）",
+      "line": "icons/ic-tag-line.svg",
+      "fill": "icons/ic-tag-fill.svg"
+    },
+    {
+      "id": "doc",
+      "zh": "文档/SOP",
+      "metaphor": "折角文稿（两行正文）",
+      "line": "icons/ic-doc-line.svg",
+      "fill": "icons/ic-doc-fill.svg"
+    },
+    {
+      "id": "stat",
+      "zh": "数据/驾驶舱",
+      "metaphor": "柱状图（基线与三根柱）",
+      "line": "icons/ic-stat-line.svg",
+      "fill": "icons/ic-stat-fill.svg"
+    },
+    {
+      "id": "setting",
+      "zh": "设置",
+      "metaphor": "推子（三条轨道 + 三个旋钮）",
+      "line": "icons/ic-setting-line.svg",
+      "fill": "icons/ic-setting-fill.svg"
+    }
+  ]
+}

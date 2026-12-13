@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图标设计规范 · S2-BRAND-009</title>
+<style>
+  :root { --ink:#111318; --muted:#5b6472; --line:#e3e7ee; --bg:#f6f7f9; --accent:#1f6feb; --warn:#c0392b; --ok:#1a7f45; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.7 "Microsoft YaHei","PingFang SC",system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.doc { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+  header.doc h1 { margin:0 0 6px; font-size:26px; letter-spacing:-.2px; }
+  header.doc .sub { color:var(--muted); font-size:13px; }
+  .meta { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px; }
+  .meta div { background:var(--bg); border-radius:9px; padding:9px 11px; font-size:12px; color:var(--muted); }
+  .meta b { display:block; color:var(--ink); font-size:13px; font-weight:600; }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px 28px; margin-bottom:20px; }
+  section > h2 { font-size:18px; margin:0 0 4px; display:flex; align-items:center; gap:9px; }
+  section > h2 .no { font-size:12px; color:#fff; background:var(--ink); border-radius:6px; padding:2px 7px; letter-spacing:.5px; }
+  section > .lead { color:var(--muted); margin:0 0 16px; font-size:13px; }
+  h3 { font-size:14px; margin:22px 0 8px; }
+  h3:first-of-type { margin-top:8px; }
+  p { margin:8px 0; }
+  ul, ol { margin:8px 0; padding-left:22px; }
+  li { margin:4px 0; }
+  code, .mono { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-size:12.5px; background:#f2f4f8; border:1px solid #e6e9f0; border-radius:4px; padding:1px 5px; }
+  table { width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:#f7f8fa; font-weight:600; font-size:12.5px; color:#333a45; }
+  td.n { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .ok { color:var(--ok); font-weight:600; }
+  .bad { color:var(--warn); font-weight:600; }
+  .figrow { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-start; }
+  figure { margin:0; background:#fbfcfd; border:1px solid var(--line); border-radius:11px; padding:12px; text-align:center; }
+  figure figcaption { font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .icon-card { border:1px solid var(--line); border-radius:12px; padding:14px; margin:14px 0; background:#fcfcfd; }
+  .icon-card .hd { display:flex; align-items:baseline; gap:10px; margin-bottom:10px; }
+  .icon-card .hd b { font-size:14px; }
+  .icon-card .hd span { font-size:12px; color:var(--muted); }
+  .trio { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .shot { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; text-align:center; }
+  .shot svg { width:96px; height:96px; color:#111318; display:block; margin:0 auto 6px; }
+  .shot .cap { font-size:11px; color:var(--muted); line-height:1.5; word-break:break-all; }
+  .violation { margin-top:10px; font-size:12.5px; color:#8a2b22; background:#fdf3f2; border:1px solid #f5d8d4; border-radius:8px; padding:8px 11px; }
+  .violation b { color:var(--warn); }
+  pre { background:#111318; color:#e6e9f0; border-radius:10px; padding:14px 16px; overflow:auto; font-size:12px; line-height:1.6; }
+  pre code { background:none; border:0; color:inherit; padding:0; font-size:12px; }
+  .checklist li { padding:5px 0; border-bottom:1px dashed #eef0f4; }
+  .checklist li:last-child { border-bottom:0; }
+  .checklist .id { display:inline-block; min-width:42px; font-weight:700; color:var(--accent); font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+  .checklist .how { color:var(--muted); font-size:12px; }
+  .swatches { display:flex; gap:10px; flex-wrap:wrap; }
+  .sw { border:1px solid var(--line); border-radius:9px; padding:10px 12px; font-size:12px; background:#fbfcfd; }
+  .sw i { display:block; width:100%; height:26px; border-radius:6px; margin-bottom:6px; }
+  .note { background:#f3f8ff; border:1px solid #d7e6ff; border-radius:9px; padding:10px 13px; font-size:12.5px; color:#1b3f6b; }
+  .filetree { font-size:12.5px; }
+  footer { color:var(--muted); font-size:12px; text-align:center; margin-top:26px; }
+  .pill { display:inline-block; font-size:11px; border:1px solid var(--line); border-radius:999px; padding:1px 9px; color:var(--muted); background:#fbfcfd; }
+  .toc { display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+  .toc a { display:flex; gap:10px; align-items:baseline; color:var(--ink); text-decoration:none; font-size:13px; padding:4px 0; }
+  .toc a span { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:#fff; background:#c3c9d4; border-radius:4px; padding:1px 5px; }
+  .toc a:hover span { background:var(--accent); }
+  @media print {
+    body { background:#fff; font-size:10.5pt; }
+    .wrap { max-width:none; padding:0; }
+    section, header.doc { border:0; border-radius:0; padding:0 0 8mm; margin:0; break-inside:auto; }
+    section { break-before:page; }
+    header.doc { break-after:page; }
+    .icon-card, figure, .trio, table { break-inside:avoid; }
+    pre { break-inside:avoid; white-space:pre-wrap; overflow-wrap:anywhere; }
+    pre code { font-size:8.2pt; }
+    .shot svg { width:64px; height:64px; }
+    .acmap { font-size:9pt; }
+    .icon-card { padding:10px; margin:10px 0; }
+    .icon-card .hd { margin-bottom:7px; }
+    .toc { break-inside:avoid; }
+    @page { size:A4; margin:14mm 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <h1>图标设计规范 <span class="pill">S2-BRAND-009</span></h1>
+  <p class="sub">24×24 线性/面性双态图标体系 · 会员空间平台 · 版本 v1.0</p>
+  <div class="meta">
+    <div>画板<b>24 × 24 px</b></div>
+    <div>有效区<b>20 × 20 px（内边距 2 px）</b></div>
+    <div>基准线宽<b>1.5 px</b></div>
+    <div>示范图标<b>10 个概念 × 2 态 = 20 个 SVG</b></div>
+  </div>
+  <p class="sub" style="margin-top:16px">本规范约束图标从「画布与网格」到「命名与导出」的全链路：网格 {{GRID_UNIT}}、四种关键形状模板、线宽与圆角、线性/面性两态转换、正视视角与概念隐喻、命名规则、SVG 导出契约。规范页同时提供 10 组正误对照，每组只演示一个违规点，便于评审与自检脚本逐条断言。</p>
+  <nav class="toc">
+    <a href="#s01"><span>01</span>网格系统</a>
+    <a href="#s02"><span>02</span>四种关键形状模板</a>
+    <a href="#s03"><span>03</span>线宽、端点与圆角</a>
+    <a href="#s04"><span>04</span>线性 / 面性两态转换</a>
+    <a href="#s05"><span>05</span>视角、隐喻与商标边界</a>
+    <a href="#s06"><span>06</span>十个示范图标正误对照</a>
+    <a href="#s07"><span>07</span>命名规则</a>
+    <a href="#s08"><span>08</span>导出规格与检查清单</a>
+    <a href="#s09"><span>09</span>Figma 组件与页面结构</a>
+    <a href="#s10"><span>10</span>仓库结构与复现</a>
+  </nav>
+  <h3>验收条款 → 本规范页章节</h3>
+  <table class="acmap">
+    <thead><tr><th style="width:33%">验收条款</th><th>本页对应位置</th><th style="width:26%">可验证产物</th></tr></thead>
+    <tbody>
+      <tr><td>AC1 网格模板、4 种关键形状、线宽与圆角标注</td><td>第 01 节（网格模板图）、第 02 节（四种关键形状 + 面积表）、第 03 节（1.5 px 线宽、round 端点拐角、r = 2 圆角标注）、第 09 节（Figma 页面结构）</td><td><code>spec/icon-spec.html</code> · <code>spec/icon-spec.pdf</code></td></tr>
+      <tr><td>AC2 10 个示范图标各有正误对照</td><td>第 06 节，10 张对照卡；每张含「正确 line / 正确 fill / 错误版 + 违规说明」</td><td><code>icons/*.svg</code>、<code>icons/wrong/*.svg</code></td></tr>
+      <tr><td>AC3 导出检查清单 ≥8 项、命名规则表 ≥5 个示例</td><td>第 08 节清单 <b>15 项</b>（C01–C15）、第 07 节命名表 <b>13 例</b></td><td><code>scripts/check_spec.py</code> 断言</td></tr>
+      <tr><td>AC4 viewBox 0 0 24 24 / currentColor / 无 transform</td><td>第 08 节导出契约与样例源码；第 06 节错误版 <code>viewBox</code>、<code>currentColor</code> 两项对照</td><td><code>scripts/check_svg.py</code> 文本检索断言</td></tr>
+    </tbody>
+  </table>
+</header>
+
+<section id="s01">
+  <h2><span class="no">01</span>网格系统</h2>
+  <p class="lead">所有图标在同一张 24×24 画板上绘制；四周各留 2 px 内边距，可绘制区域为 20×20。</p>
+  <div class="figrow">
+    {{GRID_FIGURE}}
+    <div style="flex:1 1 380px">
+      <h3>画板约定</h3>
+      <ul>
+        <li><b>画板</b>：24 × 24 px，坐标原点在左上角，X 向右、Y 向下；viewBox 必须为 <code>0 0 24 24</code>。</li>
+        <li><b>内边距</b>：四边各 2 px，有效区为 x∈[2,22]、y∈[2,22]（20 × 20）。任何图元的包围盒不得越界。</li>
+        <li><b>对齐</b>：几何中心 (12,12)；圆形、方形类元素必须在视觉上居中，光学补偿偏移不超过 0.5 px。</li>
+        <li><b>子网格</b>：1 px 为最小单位，坐标保留 ≤2 位小数；4 px 为对齐参考线（4 / 8 / 12 / 16 / 20）。</li>
+        <li><b>安全边距</b>：指示类图标（如需外挂角标）仍以 20×20 有效区为限，角标不得越出 2 px 边距。</li>
+      </ul>
+      <h3>为什么是 2 px</h3>
+      <p>24 px 图标在 16 / 20 / 24 px 三档渲染。2 px 边距在 16 px 档收缩为 1.33 px，仍能避免与相邻 UI 元素贴合；同时让 20 px 有效区与 1.5 px 线宽形成 ~13:1 的比例，保证圆角（2 px）在小尺寸下不被线宽吃掉。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s02">
+  <h2><span class="no">02</span>四种关键形状模板</h2>
+  <p class="lead">同一套图标里，容器型图形只有一个「视觉重量」。为此固定四种外接形状，面积差控制在 3.2% 以内。</p>
+  <div class="figrow" style="gap:14px">
+    {{SHAPE_FIGURES}}
+  </div>
+  <table>
+    <thead><tr><th>模板</th><th>尺寸</th><th>面积（px²）</th><th>适用对象</th><th>不得用于</th></tr></thead>
+    <tbody>
+      <tr><td>圆形</td><td class="n">ø 20（r = 10）</td><td class="n">314.16</td><td>人物头像、状态点、圆形徽章</td><td>方形容器、文档</td></tr>
+      <tr><td>正方形</td><td class="n">18 × 18（r = 2）</td><td class="n">324.00</td><td>方形容器、图片卡、二维码占位</td><td>按钮、标签（用矩形）</td></tr>
+      <tr><td>横向矩形</td><td class="n">20 × 16（r = 2）</td><td class="n">320.00</td><td>建筑、面板、横幅、输入框</td><td>头像、纵向文档</td></tr>
+      <tr><td>纵向矩形</td><td class="n">16 × 20（r = 2）</td><td class="n">320.00</td><td>文档、手机、纵向卡片</td><td>建筑、横向容器</td></tr>
+    </tbody>
+  </table>
+  <p class="note">面积基准 314–324 px²，极差 9.84 px²（3.1%）。方形取 18 而非 20，是因为等面积下正方形的视觉重量大于圆形；圆形取满 20 以补偿圆弧内收。<b>换形状不换重量</b>是本规范的第一条硬规则。</p>
+</section>
+
+<section id="s03">
+  <h2><span class="no">03</span>线宽、端点与圆角</h2>
+  <p class="lead">24 px 画板基准线宽 1.5 px；端点与拐角一律圆头圆角；矩形外轮廓圆角半径 2 px。</p>
+  <div class="figrow">
+    {{STROKE_FIGURE}}
+    <div style="flex:1 1 400px">
+      <h3>线宽规则</h3>
+      <table>
+        <thead><tr><th>渲染尺寸</th><th>线宽</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td class="n">24 px（基准）</td><td class="n">1.5 px</td><td>所有源文件按此绘制</td></tr>
+          <tr><td class="n">20 px</td><td class="n">1.5 px</td><td>不缩放线宽；按比例缩放会得到 1.25 px，1x 屏出现灰边</td></tr>
+          <tr><td class="n">16 px</td><td class="n">1.5 px</td><td>图元 ≤8 个时保持 1.5；超过 8 个降为 1.25 px 防止糊连</td></tr>
+          <tr><td class="n">32 / 48 px</td><td class="n">1.5 × 尺寸 / 24</td><td>放大档等比放大线宽，维持比例（32 → 2.0，48 → 3.0）</td></tr>
+        </tbody>
+      </table>
+      <p><b>为什么小尺寸不缩线宽：</b>1.5 px 在 16 px 档占宽 9.4%，与 24 px 档的 6.25% 相比略重，但避免了 1.25 px 落在非整像素上产生的灰边。视觉上「略重」比「发灰」可接受。</p>
+      <h3>端点与拐角</h3>
+      <ul>
+        <li>端点：<code>stroke-linecap="round"</code>；线段长度 ≥ 线宽，避免圆头被吃成点。</li>
+        <li>拐角：<code>stroke-linejoin="round"</code>；交叉线不打断、不留缺口。</li>
+        <li>外轮廓圆角：矩形类外形 <b>r = 2 px</b>；内圆角按 <b>r内 = r外 − 线宽/2 = 1.25 px</b> 自动形成（描边居中于路径）。</li>
+        <li>非矩形外轮廓（盾牌下尖、箭头尖端）不强制 2 px，用 round join 收口；但直线段之间的转角仍按 r ≤ 2 处理。</li>
+        <li>直角外框（r = 0）属于违规，见第 06 节 <code>corner-radius</code> 对照。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s04">
+  <h2><span class="no">04</span>线性 / 面性两态与转换规则</h2>
+  <p class="lead">线性（line）是默认态，面性（fill）是选中态。两态共享同一套锚点与包围盒，只改变「着色方式」。</p>
+  <div class="figrow" style="gap:16px">
+    {{STYLE_FIGURE}}
+  </div>
+  <h3>转换规则</h3>
+  <ol>
+    <li><b>同框：</b>两态包围盒必须完全一致（差异 ≤ 0.5 px），同一图标在两态之间切换时不得发生位移。</li>
+    <li><b>描边转为留白：</b>线性态的内部细节（窗、字行、圆点、穿孔）在面性态改为镂空留白，使用 <code>fill-rule="evenodd"</code> 的同一路径实现，不新增元素。</li>
+    <li><b>面性不描边：</b>面性态删除全部 <code>stroke</code> 属性，只保留 <code>fill="currentColor"</code>。</li>
+    <li><b>不新增语义：</b>面性态不得出现线性态没有的图形元素；允许删去宽度 < 1 px 的装饰细节。</li>
+    <li><b>着色面积上限：</b>面性态着色面积不超过有效区的 60%，否则选中时压过文字层级。</li>
+    <li><b>不改色：</b>两态都只使用 <code>currentColor</code>；选中态由父级颜色表达，图标本身不写死颜色。</li>
+  </ol>
+  <p class="note">两态不是两个图标文件的两套画法，而是同一几何的一次着色切换：<code>stroke</code> ↔ <code>fill</code>。任何需要「重新画一遍」的图标说明隐喻选错了，回到第 05 节重选隐喻。</p>
+</section>
+
+<section id="s05">
+  <h2><span class="no">05</span>视角、隐喻与商标边界</h2>
+  <p class="lead">一律正视（正交投影），不用透视、不用厚度、不用 3D；同一概念全局只用一个隐喻；不得使用或模仿任何第三方商标图形。</p>
+  <h3>视角规则</h3>
+  <ul>
+    <li>所有立体语义（建筑、文档、盾牌）压平成正视投影，只保留正面轮廓；不画顶面、侧面与阴影。</li>
+    <li>不使用渐变、投影、内发光；只用单色（currentColor）与实心/镂空两种关系表达层级。</li>
+    <li>不使用等轴测（isometric）、不做「伪 3D」立方体柱，见第 06 节 <code>no-perspective</code> 对照。</li>
+    <li>透视或厚度带来的第二组轮廓线会让 16 px 档糊成灰块，这是视角规则在技术上的原因。</li>
+  </ul>
+  <h3>概念 → 图形隐喻对照表</h3>
+  <table id="metaphor-table">
+    <thead><tr><th>概念</th><th>唯一隐喻</th><th>几何构成</th><th>不再使用（同概念禁区）</th></tr></thead>
+    <tbody>
+      {{METAPHOR_ROWS}}
+    </tbody>
+  </table>
+  <h3>商标边界</h3>
+  <ul>
+    <li>全部图形按本规范的几何参数自绘，不描摹、不临摹任何现有图标库或品牌标识。</li>
+    <li>不使用含商标含义的字母（如品牌首字母）、吉祥物、独特配色作为识别要素。</li>
+    <li>盾牌、齿轮、对话气泡等多品牌共用的通用几何可安全使用；但不得复制某品牌的特定缺口、比例或组合方式。</li>
+    <li>交付前做一次商标检索与近似度目视比对，结论记录在评审清单（见第 08 节 C12）。</li>
+  </ul>
+</section>
+
+<section id="s06">
+  <h2><span class="no">06</span>十个示范图标与正误对照</h2>
+  <p class="lead">每个概念给出「线性正确版 / 面性正确版 / 错误版」三张图。错误版只违反一条规则，用于评审与自检脚本断言。</p>
+  {{ICON_CARDS}}
+</section>
+
+<section id="s07">
+  <h2><span class="no">07</span>命名规则</h2>
+  <p class="lead">全小写 + 短横线，格式 <code>ic-对象-风格</code>，风格只有 <code>line</code> 与 <code>fill</code> 两个值。</p>
+  <h3>规则</h3>
+  <ul>
+    <li>前缀固定 <code>ic-</code>（icon），分隔符只用短横线 <code>-</code>，全小写，不含空格、下划线、点号。</li>
+    <li><code>对象</code> 用英文名词，多词时用短横线连接，全库同一概念只用同一个词。</li>
+    <li><code>风格</code> 只能是 <code>line</code>（默认态）或 <code>fill</code>（选中态）。</li>
+    <li>文件名不带尺寸、版本、序号、状态词；尺寸走导出预设，版本走 Git / Figma 版本历史。</li>
+    <li>正则：<code>^ic-[a-z0-9]+(-[a-z0-9]+)*-(line|fill)\.svg$</code></li>
+  </ul>
+  <table id="naming-table">
+    <thead><tr><th>文件名</th><th>判定</th><th>说明</th></tr></thead>
+    <tbody>
+      {{NAMING_ROWS}}
+    </tbody>
+  </table>
+</section>
+
+<section id="s08">
+  <h2><span class="no">08</span>SVG 导出规格与检查清单</h2>
+  <p class="lead">viewBox <code>0 0 24 24</code>、颜色 <code>currentColor</code>、单路径、无分组、无 transform。以下为交付文件的实际源码。</p>
+  <h3>线性态导出样例（ic-company-line.svg）</h3>
+  <pre><code>{{EXPORT_SAMPLE_LINE}}</code></pre>
+  <h3>面性态导出样例（ic-company-fill.svg）</h3>
+  <pre><code>{{EXPORT_SAMPLE_FILL}}</code></pre>
+  <h3>使用方式</h3>
+  <pre><code>{{USAGE_SAMPLE}}</code></pre>
+  <h3>导出检查清单</h3>
+  <p class="how" style="color:var(--muted);font-size:12.5px">每条都能用文本检索或脚本断言；本仓库 <code>scripts/check_svg.py</code> 自动校验 C01–C06、C08–C11、C13、C15；C07 目视、C12 人工商标比对。</p>
+  <ul id="export-checklist" class="checklist" style="list-style:none;padding-left:0">
+    {{CHECKLIST_ITEMS}}
+  </ul>
+</section>
+
+<section id="s09">
+  <h2><span class="no">09</span>Figma 组件模板与页面结构</h2>
+  <p class="lead">规范页在 Figma 中对应一个页面「09 图标规范」与一个组件集 <code>ic / base</code>。以下结构可直接照建，逐步导入步骤见仓库 <code>figma/README.md</code>。</p>
+  <table>
+    <thead><tr><th>Frame / 组件</th><th>类型</th><th>尺寸</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">09 图标规范</td><td>Page</td><td class="n">—</td><td>本规范全部区块</td></tr>
+      <tr><td class="mono">grid/template-24</td><td>Frame</td><td class="n">240 × 240</td><td>网格模板：画板、2 px 边距、中心十字、4 px 参考线</td></tr>
+      <tr><td class="mono">grid/key-shapes</td><td>Frame</td><td class="n">240 × 80</td><td>四种关键形状（ø20 / 18 / 20×16 / 16×20）</td></tr>
+      <tr><td class="mono">grid/stroke-corner</td><td>Frame</td><td class="n">240 × 80</td><td>1.5 px 线宽、round 端点/拐角、r = 2 圆角标注</td></tr>
+      <tr><td class="mono">ic / base</td><td>Component Set</td><td class="n">24 × 24</td><td>20 个变体：10 个概念 × {Style: line / fill}</td></tr>
+      <tr><td class="mono">compare/01-company … 10-setting</td><td>Frame ×10</td><td class="n">360 × 140</td><td>每个概念一张正误对照卡（正确 line、正确 fill、错误版 + 违规说明）</td></tr>
+      <tr><td class="mono">doc/metaphor · doc/naming · doc/checklist</td><td>Frame ×3</td><td class="n">A4 宽</td><td>概念→隐喻表、命名规则表、导出检查清单</td></tr>
+    </tbody>
+  </table>
+  <h3>组件变体属性</h3>
+  <ul>
+    <li>组件名：<code>ic/{对象}</code>，变体属性 <code>Style</code>，值 <code>line</code> / <code>fill</code>（默认 <code>line</code>）。</li>
+    <li>命名即交付名：组件「Company」+ Style=line → <code>ic-company-line</code>，与 SVG 文件名一一对应。</li>
+    <li>导出预设：<code>SVG</code>，<b>勾选 Include “id” attribute 关闭</b>、Outline stroke 关闭、颜色走 currentColor（Figma 导出时把填充改为 <code>currentColor</code> 或用本仓库脚本后处理）。</li>
+    <li>尺寸预设：16 / 20 / 24 / 32 px 四档，均从同一 24 px 源缩放。</li>
+  </ul>
+  <p class="note">本仓库的 SVG 可直接拖入 Figma：<code>File → Place image</code> 或直接粘贴 SVG 源码。成组后 <code>Create component set</code> 即得 <code>ic / base</code>，再用第 04 节的转换规则核对两态 bbox 一致性。</p>
+</section>
+
+<section id="s10">
+  <h2><span class="no">10</span>仓库结构与复现</h2>
+  <pre class="filetree"><code>{{FILETREE}}</code></pre>
+  <h3>复现命令</h3>
+  <pre><code>{{REPRO}}</code></pre>
+  <p class="note">构建与自检均无第三方依赖（Python 仅用标准库）。<code>scripts/build_icons.cjs</code> 的几何参数即本规范的可执行版本：改规范先改脚本，再重生成 SVG。</p>
+</section>
+
+<footer>图标设计规范 v1.0 · S2-BRAND-009 · 全部图形自绘，示例企业与人物均为虚构 · 生成时间 {{BUILD_STAMP}}</footer>
+</div>
+</body>
+</html>

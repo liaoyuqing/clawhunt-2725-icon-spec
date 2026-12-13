@@ -1,0 +1,10 @@
+{
+  "name": "Icon Spec Builder (2725)",
+  "id": "clawhunt-2725-icon-spec-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "capabilities": []
+}
