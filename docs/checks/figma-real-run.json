@@ -1,0 +1,314 @@
+{
+  "recorded_at": "2026-12-19T07:23:38Z",
+  "environment": {
+    "os": "Windows",
+    "app": "Figma Desktop (Figma.exe)",
+    "app_builds_observed": [
+      "126.11.11",
+      "126.12.8"
+    ],
+    "editor_type": "figma"
+  },
+  "plugin": {
+    "name": "Icon Spec Builder (2725)",
+    "id": "clawhunt-2725-icon-spec-builder",
+    "manifest": "figma-plugin/manifest.json",
+    "run": "Figma > Plugins > Development > Import plugin from manifest... > Icon Spec Builder (2725) (development, local plugin)"
+  },
+  "result": {
+    "file_name": "Clawhunt 2725 · 09 图标规范",
+    "page": "09 图标规范",
+    "pages": [
+      {
+        "name": "09 图标规范",
+        "id": "0:1",
+        "children": 18
+      }
+    ],
+    "frames": [
+      {
+        "name": "grid/template-24",
+        "type": "FRAME",
+        "id": "1:763",
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 356
+      },
+      {
+        "name": "grid/key-shapes",
+        "type": "FRAME",
+        "id": "1:781",
+        "x": 0,
+        "y": 360,
+        "w": 360,
+        "h": 200
+      },
+      {
+        "name": "grid/stroke-corner",
+        "type": "FRAME",
+        "id": "1:792",
+        "x": 0,
+        "y": 580,
+        "w": 360,
+        "h": 220
+      },
+      {
+        "name": "ic-对象 组件集 · 10 × Style=line|fill",
+        "type": "FRAME",
+        "id": "1:801",
+        "x": 0,
+        "y": 820,
+        "w": 360,
+        "h": 700
+      },
+      {
+        "name": "compare/01-company",
+        "type": "FRAME",
+        "id": "1:883",
+        "x": 420,
+        "y": 820,
+        "w": 620,
+        "h": 162
+      },
+      {
+        "name": "compare/02-user",
+        "type": "FRAME",
+        "id": "1:895",
+        "x": 1060,
+        "y": 820,
+        "w": 620,
+        "h": 162
+      },
+      {
+        "name": "compare/03-match",
+        "type": "FRAME",
+        "id": "1:907",
+        "x": 420,
+        "y": 1002,
+        "w": 620,
+        "h": 162
+      },
+      {
+        "name": "compare/04-deal",
+        "type": "FRAME",
+        "id": "1:919",
+        "x": 1060,
+        "y": 1002,
+        "w": 620,
+        "h": 162
+      },
+      {
+        "name": "compare/05-chat",
+        "type": "FRAME",
+        "id": "1:931",
+        "x": 420,
+        "y": 1184,
+        "w": 620,
+        "h": 162
+      },
+      {
+        "name": "compare/06-shield",
+        "type": "FRAME",
+        "id": "1:944",
+        "x": 1060,
+        "y": 1184,
+        "w": 620,
+        "h": 162
+      },
+      {
+        "name": "compare/07-tag",
+        "type": "FRAME",
+        "id": "1:956",
+        "x": 420,
+        "y": 1366,
+        "w": 620,
+        "h": 162
+      },
+      {
+        "name": "compare/08-doc",
+        "type": "FRAME",
+        "id": "1:968",
+        "x": 1060,
+        "y": 1366,
+        "w": 620,
+        "h": 162
+      },
+      {
+        "name": "compare/09-stat",
+        "type": "FRAME",
+        "id": "1:980",
+        "x": 420,
+        "y": 1548,
+        "w": 620,
+        "h": 162
+      },
+      {
+        "name": "compare/10-setting",
+        "type": "FRAME",
+        "id": "1:992",
+        "x": 1060,
+        "y": 1548,
+        "w": 620,
+        "h": 162
+      },
+      {
+        "name": "doc/metaphor · 概念→隐喻",
+        "type": "FRAME",
+        "id": "1:1004",
+        "x": 1720,
+        "y": 820,
+        "w": 900,
+        "h": 460
+      },
+      {
+        "name": "doc/naming · 命名规则表",
+        "type": "FRAME",
+        "id": "1:1007",
+        "x": 1720,
+        "y": 1310,
+        "w": 900,
+        "h": 480
+      },
+      {
+        "name": "doc/checklist · 导出检查清单",
+        "type": "FRAME",
+        "id": "1:1010",
+        "x": 1720,
+        "y": 1820,
+        "w": 900,
+        "h": 560
+      },
+      {
+        "name": "doc/line-rules · 线宽与导出硬约束",
+        "type": "FRAME",
+        "id": "1:1013",
+        "x": 1720,
+        "y": 2410,
+        "w": 900,
+        "h": 170
+      }
+    ],
+    "component_sets": [
+      {
+        "name": "ic-company",
+        "id": "1:809",
+        "variants": [
+          "Style=line",
+          "Style=fill"
+        ]
+      },
+      {
+        "name": "ic-user",
+        "id": "1:817",
+        "variants": [
+          "Style=line",
+          "Style=fill"
+        ]
+      },
+      {
+        "name": "ic-match",
+        "id": "1:825",
+        "variants": [
+          "Style=line",
+          "Style=fill"
+        ]
+      },
+      {
+        "name": "ic-deal",
+        "id": "1:833",
+        "variants": [
+          "Style=line",
+          "Style=fill"
+        ]
+      },
+      {
+        "name": "ic-chat",
+        "id": "1:841",
+        "variants": [
+          "Style=line",
+          "Style=fill"
+        ]
+      },
+      {
+        "name": "ic-shield",
+        "id": "1:849",
+        "variants": [
+          "Style=line",
+          "Style=fill"
+        ]
+      },
+      {
+        "name": "ic-tag",
+        "id": "1:857",
+        "variants": [
+          "Style=line",
+          "Style=fill"
+        ]
+      },
+      {
+        "name": "ic-doc",
+        "id": "1:865",
+        "variants": [
+          "Style=line",
+          "Style=fill"
+        ]
+      },
+      {
+        "name": "ic-stat",
+        "id": "1:873",
+        "variants": [
+          "Style=line",
+          "Style=fill"
+        ]
+      },
+      {
+        "name": "ic-setting",
+        "id": "1:881",
+        "variants": [
+          "Style=line",
+          "Style=fill"
+        ]
+      }
+    ],
+    "compare_cards": [
+      "compare/01-company",
+      "compare/02-user",
+      "compare/03-match",
+      "compare/04-deal",
+      "compare/05-chat",
+      "compare/06-shield",
+      "compare/07-tag",
+      "compare/08-doc",
+      "compare/09-stat",
+      "compare/10-setting"
+    ],
+    "counts": {
+      "frames": 18,
+      "sets": 10,
+      "cards": 10,
+      "icons": 10,
+      "wrong": 10,
+      "checklist": 15,
+      "naming": 13,
+      "metaphors": 10
+    },
+    "errors": []
+  },
+  "figma_file": {
+    "path": "figma/icon-spec-2725.fig",
+    "bytes": 375996,
+    "sha256": "d82ada1af29db9d339ed59fe2d6c765426a22a8de0eaa2fab62839950f6bafb4",
+    "exported_via": "File > Save local copy... (Figma Desktop)",
+    "archive_entries": [
+      "canvas.fig",
+      "thumbnail.png",
+      "meta.json"
+    ]
+  },
+  "notes": [
+    "Built inside a real Figma Desktop file by running the development plugin; then saved as a local .fig copy via File > Save local copy.",
+    "Page 09 图标规范 contains 18 top-level frames: 3 grid frames, 1 component-set showcase frame (10 component sets, 20 variants), 10 compare cards and 4 doc frames.",
+    "The plugin renders currentColor as brand colour #111318 inside Figma (Figma has no currentColor keyword); the delivered SVG files keep currentColor."
+  ]
+}
